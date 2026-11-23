@@ -117,3 +117,11 @@ Handoff ke: **security-auditor, architecture-reviewer, release manager**. Sertak
 - [Standards registry](../../standards/registry.json)
 - [Audit report schema](../../schemas/audit-report.schema.json)
 - [Quality gates](../../config/quality-gates.json)
+
+## 12. COBIT governance integration (Sundawa v1.1.0)
+
+- **COBIT 7 target:** gunakan thematic governance alignment dan risk/evidence review; jangan mengklaim objective equivalence atau hasil assessment resmi yang belum diverifikasi.
+- **COBIT 2019 compatibility:** BAI06, BAI07, DSS05. Ini pemetaan internal, bukan mapping resmi ISACA.
+- **Governance handoff:** laporkan owner, approval, risks, evidence IDs, exception expiry dan monitoring owner ke `cobit-governance-auditor`.
+- **Data contracts:** `../../schemas/risk-register.schema.json`, `../../schemas/capability-assessment.schema.json`, `../../schemas/control-monitoring.schema.json`, `../../schemas/raci-matrix.schema.json` jika applicable.
+- [COBIT crosswalk](../../governance/cobit/cobit2019-crosswalk.json) · [Governance operating model](../../governance/GOVERNANCE-OPERATING-MODEL.md).

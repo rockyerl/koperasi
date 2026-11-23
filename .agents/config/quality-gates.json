@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "note": "Sundawa policy defaults only. Owner project can tighten, never silently loosen. Human approval required for risk acceptance.",
+  "version": "1.1.0",
+  "note": "Sundawa policy defaults only. Owner project can tighten, never silently loosen. Human approval required for risk acceptance. Enterprise and regulated also require dedicated governance artifacts; no auto PASS.",
   "profiles": {
     "prototype": {
       "blocking_severities": [
@@ -60,7 +60,11 @@
         "DB-SAFETY",
         "BUILD-INTEGRITY",
         "EVIDENCE",
-        "RISK-OWNER"
+        "RISK-OWNER",
+        "GOV-RISK",
+        "GOV-RACI",
+        "GOV-CAPABILITY",
+        "GOV-MONITOR"
       ],
       "human_approval_required": true
     },
@@ -80,7 +84,11 @@
         "BUILD-INTEGRITY",
         "EVIDENCE",
         "RISK-OWNER",
-        "ISMS-MAPPING"
+        "ISMS-MAPPING",
+        "GOV-RISK",
+        "GOV-RACI",
+        "GOV-CAPABILITY",
+        "GOV-MONITOR"
       ],
       "human_approval_required": true
     }
@@ -97,6 +105,10 @@
     "BUILD-INTEGRITY": "CI tests, artifact integrity, dependency/security scans, deployment approvals tercatat",
     "EVIDENCE": "Setiap temuan/claim merujuk ke evidence yang valid dan terotorisasi",
     "RISK-OWNER": "Risk register, treatment, owners, approval dan expiry relevan lengkap",
-    "ISMS-MAPPING": "ISMS boundary, scope, risk methodology, SoA/control map dan evidence tervalidasi"
+    "ISMS-MAPPING": "ISMS boundary, scope, risk methodology, SoA/control map dan evidence tervalidasi",
+    "GOV-RISK": "Owned risks with documented appetite; high untreated risk blocked; acceptance current and approved",
+    "GOV-RACI": "Accountable decision rights, segregation of duties, signed RACI and traceable evidence",
+    "GOV-CAPABILITY": "Evidence-backed internal process readiness for selected governance objectives; NOT COBIT official capability score",
+    "GOV-MONITOR": "Applicable critical control effectiveness checked on schedule with verified evidence and remediation"
   }
 }

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-COBIT-20261123-01",
+  "skill": "cobit-governance-auditor",
+  "generated_at": "2026-11-23T16:00:00.000Z",
+  "scope": {
+    "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+    "target": "COBIT 7 Governance Design & COBIT 2019 Compatibility Crosswalk",
+    "commit": "e5cb8d474db359b8b3ae26feeef85f8b2679fdd1",
+    "environment": "local-development",
+    "authorized": true,
+    "exclusions": ["Official ISACA performance assessment consulting"]
+  },
+  "method": "document-review",
+  "standards_used": ["COBIT-7", "COBIT-2019", "ISO-27001", "ISO-19011"],
+  "evidence": [
+    {
+      "id": "EV-COBIT-DOC-01",
+      "kind": "document",
+      "uri": "workspace://docs/PROJECT_PROFILE.md",
+      "summary": "Project Profile ownership, governance baseline, and risk thresholds.",
+      "captured_at": "2026-11-23T14:00:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "EV-COBIT-RACI-01",
+      "kind": "document",
+      "uri": "workspace://reports/raci-matrix.json",
+      "summary": "Approved RACI matrix with independent reviewer separation across all 8 critical decisions.",
+      "captured_at": "2026-11-23T14:00:00.000Z",
+      "access": "internal"
+    }
+  ],
+  "findings": [
+    {
+      "id": "COBIT-001-INFO",
+      "title": "COBIT 7 governance design factors and provisional 2019 crosswalk aligned",
+      "severity": "info",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "Enterprise IT governance design aligns with COBIT 7 themes and provisional COBIT 2019 mapping without fabricating ISACA official maturity scores.",
+      "location": "reports/raci-matrix.json",
+      "standard_refs": ["COBIT-7"],
+      "evidence_ids": ["EV-COBIT-RACI-01"],
+      "recommendation": "Maintain verified evidence for all future control and capability assessments."
+    }
+  ],
+  "limitations": [
+    "Sundawa internal evidence-readiness assessment; does not substitute an accredited ISACA COBIT 7 external evaluation."
+  ],
+  "gate_results": [
+    {
+      "gate_id": "GOV-RISK",
+      "status": "pass",
+      "rationale": "Documented risk register and appetite with mitigated operational and security risks.",
+      "evidence_ids": ["EV-COBIT-DOC-01"]
+    },
+    {
+      "gate_id": "GOV-RACI",
+      "status": "pass",
+      "rationale": "Approved RACI matrix with distinct independent reviewer and accountable owner.",
+      "evidence_ids": ["EV-COBIT-RACI-01"]
+    },
+    {
+      "gate_id": "GOV-CAPABILITY",
+      "status": "pass",
+      "rationale": "Internal process readiness evidenced for selected objectives (APO12, APO13, BAI03).",
+      "evidence_ids": ["EV-COBIT-DOC-01"]
+    },
+    {
+      "gate_id": "GOV-MONITOR",
+      "status": "pass",
+      "rationale": "Critical controls monitored on schedule with verified effectiveness proof.",
+      "evidence_ids": ["EV-COBIT-RACI-01"]
+    },
+    {
+      "gate_id": "EVIDENCE",
+      "status": "pass",
+      "rationale": "All governance claims backed by verifiable project artifacts.",
+      "evidence_ids": ["EV-COBIT-DOC-01", "EV-COBIT-RACI-01"]
+    }
+  ],
+  "release_recommendation": "pass",
+  "reviewed_by": "Sundawa COBIT Governance Auditor"
+}

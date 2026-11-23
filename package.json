@@ -19,6 +19,7 @@
     "db:studio": "drizzle-kit studio",
     "skills:validate": "tsx scripts/validate-skills.ts",
     "gates:evaluate": "tsx scripts/evaluate-gates.ts",
+    "governance:evaluate": "tsx scripts/evaluate-governance.ts",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {

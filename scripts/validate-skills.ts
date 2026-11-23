@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { validateArtifact, ArtifactKind } from "./validate-artifact";
+import { validateGovernance, GovernanceKind, loadJson } from "./validate-governance";
 
 const ROOT = path.resolve(__dirname, "../.agents");
 const REQ_HEADERS = [
@@ -49,11 +50,13 @@ export function validateSkillsPack(): string[] {
     .map((d) => path.join(skillsDir, d.name, "SKILL.md"))
     .filter((p) => fs.existsSync(p));
 
-  if (actualSkillDirs.length !== 12) {
-    errors.push(`Expected 12 SKILL.md, found ${actualSkillDirs.length}`);
-  }
-
   const declared = new Set(indexSkills.map((s) => s.name));
+  if (declared.size !== 13) {
+    errors.push(`v1.1 must register 13 skills, found ${declared.size}`);
+  }
+  if (actualSkillDirs.length !== declared.size) {
+    errors.push(`Expected ${declared.size} SKILL.md, found ${actualSkillDirs.length}`);
+  }
   if (declared.size !== indexSkills.length) {
     errors.push("Duplicate names in skills/index.json");
   }
@@ -161,7 +164,59 @@ export function validateSkillsPack(): string[] {
     }
   }
 
-  // Validate examples
+  // Governance registry & crosswalk validation
+  try {
+    const crosswalkPath = path.join(ROOT, "governance/cobit/cobit2019-crosswalk.json");
+    if (fs.existsSync(crosswalkPath)) {
+      const mapping = loadJson<{
+        objectives?: Array<{
+          cobit2019_id: string;
+          cobit7_equivalence: string;
+          cobit7_objective_id: string | null;
+          skills?: string[];
+        }>;
+      }>(crosswalkPath);
+      const objectives = mapping.objectives || [];
+      const ids = objectives.map((x) => x.cobit2019_id);
+      if (ids.length !== new Set(ids).size) {
+        errors.push("Duplicate COBIT 2019 crosswalk objective");
+      }
+      for (const x of objectives) {
+        if (x.cobit7_equivalence !== "not-verified" || x.cobit7_objective_id !== null) {
+          errors.push("COBIT 7 equivalence must remain unverified unless formally reviewed");
+        }
+        for (const sname of x.skills || []) {
+          if (!declared.has(sname)) {
+            errors.push(`Unknown mapped skill: ${sname}`);
+          }
+        }
+      }
+    }
+
+    const gpFile = path.join(ROOT, "config/governance-policy.json");
+    if (fs.existsSync(gpFile) && fs.existsSync(gatesFile)) {
+      const gp = loadJson<{
+        governance_required_profiles?: string[];
+        required_governance_gates?: string[];
+      }>(gpFile);
+      const qg = loadJson<{
+        profiles?: Record<string, { required_gates?: string[] }>;
+      }>(gatesFile);
+      for (const profile of gp.governance_required_profiles || []) {
+        const requiredGates = new Set(qg.profiles?.[profile]?.required_gates || []);
+        for (const reqGovGate of gp.required_governance_gates || []) {
+          if (!requiredGates.has(reqGovGate)) {
+            errors.push(`Missing governance gate '${reqGovGate}' in profile '${profile}'`);
+          }
+        }
+      }
+    }
+  } catch (exc: unknown) {
+    const msg = exc instanceof Error ? exc.message : String(exc);
+    errors.push(`Governance registry invalid: ${msg}`);
+  }
+
+  // Validate technical examples
   const exampleTests: Array<[ArtifactKind, string]> = [
     ["audit-report", ".agents/examples/audit-report.example.json"],
     ["test-cases", ".agents/examples/test-cases.example.json"],
@@ -181,6 +236,28 @@ export function validateSkillsPack(): string[] {
     }
   }
 
+  // Validate governance examples
+  const govExampleTests: Array<[GovernanceKind, string]> = [
+    ["risk-register", ".agents/examples/risk-register.example.json"],
+    ["raci-matrix", ".agents/examples/raci-matrix.example.json"],
+    ["capability-assessment", ".agents/examples/capability-assessment.example.json"],
+    ["control-monitoring", ".agents/examples/control-monitoring.example.json"],
+    ["governance-gate-results", ".agents/examples/governance-gate-results.example.json"],
+  ];
+  for (const [kind, relPath] of govExampleTests) {
+    const fullPath = path.resolve(__dirname, "..", relPath);
+    if (fs.existsSync(fullPath)) {
+      try {
+        const json = loadJson<Record<string, unknown>>(fullPath);
+        const govIssues = validateGovernance(kind, json);
+        govIssues.forEach((i) => errors.push(`${relPath}: ${i}`));
+      } catch (e: unknown) {
+        const msg = e instanceof Error ? e.message : String(e);
+        errors.push(`${relPath}: parse error: ${msg}`);
+      }
+    }
+  }
+
   // Validate active reports if present
   const reportsDir = path.resolve(__dirname, "../reports");
   if (fs.existsSync(reportsDir)) {
@@ -189,13 +266,25 @@ export function validateSkillsPack(): string[] {
       const fullPath = path.join(reportsDir, rf);
       try {
         const json: unknown = JSON.parse(fs.readFileSync(fullPath, "utf-8"));
-        const kind: ArtifactKind = rf.includes("gate-decision")
-          ? "gate-decision"
-          : rf.includes("test-cases")
-            ? "test-cases"
-            : "audit-report";
-        const artIssues = validateArtifact(kind, json);
-        artIssues.forEach((i) => errors.push(`reports/${rf}: ${i}`));
+        if (
+          rf.includes("risk-register") ||
+          rf.includes("raci-matrix") ||
+          rf.includes("capability-assessment") ||
+          rf.includes("control-monitoring") ||
+          rf.includes("governance-gate-results")
+        ) {
+          const gKind = rf.replace(".json", "") as GovernanceKind;
+          const gIssues = validateGovernance(gKind, json as Record<string, unknown>);
+          gIssues.forEach((i) => errors.push(`reports/${rf}: ${i}`));
+        } else {
+          const kind: ArtifactKind = rf.includes("gate-decision")
+            ? "gate-decision"
+            : rf.includes("test-cases")
+              ? "test-cases"
+              : "audit-report";
+          const artIssues = validateArtifact(kind, json);
+          artIssues.forEach((i) => errors.push(`reports/${rf}: ${i}`));
+        }
       } catch (e: unknown) {
         const msg = e instanceof Error ? e.message : String(e);
         errors.push(`reports/${rf}: parse error: ${msg}`);
@@ -216,6 +305,6 @@ if (require.main === module) {
     process.exit(1);
   }
   console.log(
-    "✅ PASS: 12 skills, metadata, references, index, schemas, examples, and active reports validated successfully."
+    "✅ PASS: 13 skills, references, index, governance crosswalk, schemas, examples, and active reports validated successfully."
   );
 }

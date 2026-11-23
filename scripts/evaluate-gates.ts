@@ -1,5 +1,11 @@
 import fs from "fs";
 import path from "path";
+import {
+  evaluateGovernanceBundle,
+  GovernanceBundle,
+  GovernanceGateItem,
+  loadJson,
+} from "./validate-governance";
 
 const ROOT = path.resolve(__dirname, "../.agents");
 
@@ -51,7 +57,11 @@ export interface GateDecision {
   approver: string | null;
 }
 
-export function evaluateGates(profile: string, reportPaths: string[]): GateDecision {
+export function evaluateGates(
+  profile: string,
+  reportPaths: string[],
+  governanceBundle?: GovernanceBundle
+): GateDecision {
   const policyFile = path.join(ROOT, "config/quality-gates.json");
   const policy = JSON.parse(fs.readFileSync(policyFile, "utf-8"));
 
@@ -73,6 +83,11 @@ export function evaluateGates(profile: string, reportPaths: string[]): GateDecis
   const projects = new Set(docs.map((d) => d.scope?.project));
   if (projects.size > 1) {
     throw new Error("Cannot combine audit reports from different projects");
+  }
+
+  const govResult = governanceBundle ? evaluateGovernanceBundle(governanceBundle) : null;
+  if (govResult && !projects.has(govResult.project)) {
+    throw new Error("Governance assessment project does not match technical audit reports");
   }
 
   const profileConfig = policy.profiles[profile];
@@ -111,10 +126,21 @@ export function evaluateGates(profile: string, reportPaths: string[]): GateDecis
 
     if (Array.isArray(doc.gate_results)) {
       for (const g of doc.gate_results) {
-        if (hits[g.gate_id]) {
+        if (hits[g.gate_id] && !g.gate_id.startsWith("GOV-")) {
           hits[g.gate_id].push(g);
         }
       }
+    }
+  }
+
+  if (govResult) {
+    limitations = limitations.concat(govResult.limitations || []);
+  }
+
+  const byGov: Record<string, GovernanceGateItem> = {};
+  if (govResult?.gates) {
+    for (const g of govResult.gates) {
+      byGov[g.id] = g;
     }
   }
 
@@ -125,7 +151,16 @@ export function evaluateGates(profile: string, reportPaths: string[]): GateDecis
     let reason = "";
     let evid: string[] = [];
 
-    if (!entries || entries.length === 0) {
+    if (key.startsWith("GOV-") && byGov[key]) {
+      const g = byGov[key];
+      status = g.status;
+      reason = g.reason;
+      evid = g.evidence_ids || [];
+    } else if (key.startsWith("GOV-")) {
+      status = "not-tested";
+      reason = "Four required governance records not supplied";
+      evid = [];
+    } else if (!entries || entries.length === 0) {
       status = "not-tested";
       reason = "No audit report provides this mandatory gate.";
       evid = [];
@@ -183,6 +218,10 @@ if (require.main === module) {
   const args = process.argv.slice(2);
   let profile = "web";
   const reportPaths: string[] = [];
+  let riskPath = "";
+  let raciPath = "";
+  let assessmentPath = "";
+  let monitoringPath = "";
   let outPath = "";
 
   for (let i = 0; i < args.length; i++) {
@@ -190,6 +229,14 @@ if (require.main === module) {
       profile = args[++i];
     } else if (args[i] === "--out" && i + 1 < args.length) {
       outPath = args[++i];
+    } else if (args[i] === "--risk" && i + 1 < args.length) {
+      riskPath = args[++i];
+    } else if (args[i] === "--raci" && i + 1 < args.length) {
+      raciPath = args[++i];
+    } else if (args[i] === "--assessment" && i + 1 < args.length) {
+      assessmentPath = args[++i];
+    } else if (args[i] === "--monitoring" && i + 1 < args.length) {
+      monitoringPath = args[++i];
     } else if (args[i] === "--reports") {
       while (i + 1 < args.length && !args[i + 1].startsWith("--")) {
         reportPaths.push(args[++i]);
@@ -199,13 +246,23 @@ if (require.main === module) {
 
   if (reportPaths.length === 0) {
     console.error(
-      "Usage: tsx scripts/evaluate-gates.ts --profile <profile> --reports <file1.json> <file2.json>... [--out <output.json>]"
+      "Usage: tsx scripts/evaluate-gates.ts --profile <profile> --reports <file1.json>... [--risk <file>] [--raci <file>] [--assessment <file>] [--monitoring <file>] [--out <output.json>]"
     );
     process.exit(1);
   }
 
   try {
-    const decision = evaluateGates(profile, reportPaths);
+    let govBundle: GovernanceBundle | undefined = undefined;
+    if (riskPath && raciPath && assessmentPath && monitoringPath) {
+      govBundle = {
+        "risk-register": loadJson(riskPath),
+        "raci-matrix": loadJson(raciPath),
+        "capability-assessment": loadJson(assessmentPath),
+        "control-monitoring": loadJson(monitoringPath),
+      };
+    }
+
+    const decision = evaluateGates(profile, reportPaths, govBundle);
     const jsonStr = JSON.stringify(decision, null, 2);
     if (outPath) {
       fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "profile": "enterprise",
   "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
-  "reviewed_at": "2026-11-23T08:41:06.781Z",
+  "reviewed_at": "2026-11-23T10:18:49.567Z",
   "overall": "REVIEW",
   "gates": [
     {
@@ -61,7 +61,9 @@
         "E-SEC-RBAC-01",
         "E-SEC-SESSION-01",
         "E-UX-FORM-01",
-        "E-UX-MODAL-01"
+        "E-UX-MODAL-01",
+        "EV-COBIT-DOC-01",
+        "EV-COBIT-RACI-01"
       ],
       "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
     },
@@ -70,15 +72,42 @@
       "status": "pass",
       "evidence_ids": ["E-ARC-ADR-01", "E-ARC-DOC-01"],
       "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "GOV-RISK",
+      "status": "pass",
+      "evidence_ids": ["EV-GOV-RISK-01", "EV-GOV-RISK-02"],
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required"
+    },
+    {
+      "id": "GOV-RACI",
+      "status": "pass",
+      "evidence_ids": ["EV-GOV-RACI-01"],
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required"
+    },
+    {
+      "id": "GOV-CAPABILITY",
+      "status": "pass",
+      "evidence_ids": ["EV-GOV-CAP-01", "EV-GOV-CAP-TEST"],
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required"
+    },
+    {
+      "id": "GOV-MONITOR",
+      "status": "pass",
+      "evidence_ids": ["EV-GOV-MON-01"],
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required"
     }
   ],
   "blocking_findings": [],
   "limitations": [
+    "Evaluated against current polyrepo template codebase.",
     "Evaluated on local Node.js / pnpm runtime; staging server performance metrics not yet captured.",
+    "Evaluated on LibSQL/SQLite local driver; migration generation verified via drizzle-kit push.",
     "Security evaluation executed on local test suite; production SSL/TLS termination and WAF rules are managed at ingress.",
     "Evaluated via static source review; automated headless screen reader testing recommended for major release candidates.",
-    "Evaluated on LibSQL/SQLite local driver; migration generation verified via drizzle-kit push.",
-    "Evaluated against current polyrepo template codebase.",
+    "Sundawa internal evidence-readiness assessment; does not substitute an accredited ISACA COBIT 7 external evaluation.",
+    "Sundawa internal evidence-readiness gates; not official ISACA COBIT 7 assessment or certification.",
+    "Governance mapping COBIT 2019 to COBIT 7 is provisional; detailed equivalence not verified.",
     "All provided technical gates passed; awaiting independent evidence review and human release sign-off."
   ],
   "approver": null

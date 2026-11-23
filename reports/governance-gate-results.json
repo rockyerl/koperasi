@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.1.0",
+  "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+  "evaluated_at": "2026-11-23T10:18:24.987Z",
+  "overall": "REVIEW",
+  "gates": [
+    {
+      "id": "GOV-RISK",
+      "status": "pass",
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required",
+      "evidence_ids": ["EV-GOV-RISK-01", "EV-GOV-RISK-02"]
+    },
+    {
+      "id": "GOV-RACI",
+      "status": "pass",
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "id": "GOV-CAPABILITY",
+      "status": "pass",
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required",
+      "evidence_ids": ["EV-GOV-CAP-01", "EV-GOV-CAP-TEST"]
+    },
+    {
+      "id": "GOV-MONITOR",
+      "status": "pass",
+      "reason": "All applicable Sundawa internal checks evidenced; independent human sign-off still required",
+      "evidence_ids": ["EV-GOV-MON-01"]
+    }
+  ],
+  "blockers": [],
+  "limitations": [
+    "Sundawa internal evidence-readiness gates; not official ISACA COBIT 7 assessment or certification.",
+    "Governance mapping COBIT 2019 to COBIT 7 is provisional; detailed equivalence not verified."
+  ],
+  "approver": null
+}

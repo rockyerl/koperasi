@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.1.0",
+  "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+  "as_of": "2026-11-23",
+  "evidence_catalog": [
+    {
+      "id": "EV-GOV-RISK-01",
+      "uri": "workspace://tests/unit/session.test.ts",
+      "summary": "Cryptographic HS256 JWT session verification preventing cookie tampering and unauthorized session forgery.",
+      "captured_at": "2026-11-23T15:00:00Z",
+      "verified": true,
+      "verified_by": "AppSec & DevSecOps Lead",
+      "verified_at": "2026-11-23T15:00:00Z"
+    },
+    {
+      "id": "EV-GOV-RISK-02",
+      "uri": "workspace://tests/unit/rbac.test.ts",
+      "summary": "Multi-layer RBAC permission checking preventing unauthorized elevation and privilege abuse.",
+      "captured_at": "2026-11-23T15:00:00Z",
+      "verified": true,
+      "verified_by": "Senior Fullstack Architect",
+      "verified_at": "2026-11-23T15:00:00Z"
+    }
+  ],
+  "risk_appetite": {
+    "high_threshold": 15,
+    "accepted_by_role": "Governance Owner",
+    "approved_reference": "workspace://docs/PROJECT_PROFILE.md#governance"
+  },
+  "risks": [
+    {
+      "id": "RISK-AUTH-01",
+      "title": "Session token tampering and unauthorized impersonation",
+      "category": "security",
+      "risk_owner": "AppSec & DevSecOps Lead",
+      "likelihood": 2,
+      "impact": 5,
+      "status": "mitigated",
+      "closure_verified_by": "AppSec & DevSecOps Lead",
+      "planned_treatment": "Sign session payload cryptographically with HS256 and store in HttpOnly SameSite=Lax cookie",
+      "due_date": "2026-11-23",
+      "evidence_ids": ["EV-GOV-RISK-01"],
+      "cobit2019_ids": ["APO13", "DSS05"],
+      "residual_likelihood": 1,
+      "residual_impact": 2
+    },
+    {
+      "id": "RISK-ADMIN-01",
+      "title": "Accidental deletion of all administrative accounts causing system lockout",
+      "category": "operational",
+      "risk_owner": "Senior Fullstack Architect",
+      "likelihood": 2,
+      "impact": 5,
+      "status": "mitigated",
+      "closure_verified_by": "Senior Fullstack Architect",
+      "planned_treatment": "Enforce anti-delete self and anti-delete last active Super Admin guard in user service",
+      "due_date": "2026-11-23",
+      "evidence_ids": ["EV-GOV-RISK-02"],
+      "cobit2019_ids": ["APO12", "DSS05"],
+      "residual_likelihood": 1,
+      "residual_impact": 1
+    }
+  ]
+}

@@ -13,3 +13,9 @@
 ## Evidence provenance minimum
 
 Simpan `artifact URI`, ringkasan, timestamp, owner, commit/hash jika berlaku, status validasi, pembatasan ruang lingkup dan klasifikasi data. Hindari secrets/PII dalam laporan. Bila bukti sensitif, simpan link ke evidence vault dengan akses terbatas, bukan kontennya dalam laporan.
+
+## COBIT governance references (v1.1)
+
+- COBIT 7 was released 19 November 2026 per ISACA; new design/assessment guidance and licensed offerings are available. The pack is COBIT 7 *directional* only.
+- COBIT 2019 17-objective crosswalk is selective and provisional; **not** an authorized mapping to COBIT 7 objective IDs.
+- Internal readiness qualitative statuses do not represent ISACA COBIT 7 formal assessment outcomes. Seek authorized publications/license and qualified assessor for formal use.

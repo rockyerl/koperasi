@@ -35,3 +35,7 @@ Severity adalah **risk rating**, bukan hasil CVSS otomatis. Confidence: high (di
 - ISO control gap: `schemas/iso-control-assessment.schema.json`.
 - Release decision: `schemas/gate-decision.schema.json`.
 - JSON validation adalah *syntax/shape validation*; review isi, ketepatan standard reference dan reproduksi tetap manual/automated sesuai konteks.
+
+## 6. COBIT 7 governance extension
+
+Enterprise/regulated profiles require documented COBIT 7 thematic scope, risk ownership, signed RACI, internal process evidence-readiness assessment and effective periodic monitoring. All must be validated using `scripts/validate_governance.py` and assessed with `scripts/evaluate_governance.py`. The **official COBIT 7 assessment model is not implemented**, and all COBIT 2019-to-7 exact equivalences are unverified. `REVIEW` is pending human authorization; not an auto-release gate. See `governance/GOVERNANCE-OPERATING-MODEL.md`.

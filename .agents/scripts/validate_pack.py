@@ -15,7 +15,8 @@ def validate():
     index=json.loads((ROOT/'skills/index.json').read_text())['skills']
     actual=list((ROOT/'skills').glob('*/SKILL.md'))
     declared={s['name'] for s in index}
-    if len(actual)!=12: errors.append(f'Expected 12 SKILL.md, found {len(actual)}')
+    if len(declared)!=13:errors.append('v1.1 must register 13 skills')
+    if len(actual)!=len(declared): errors.append(f'Expected {len(declared)} SKILL.md, found {len(actual)}')
     if len(declared)!=len(index): errors.append('Duplicate names in skills/index.json')
     for path in actual:
         name=path.parent.name
@@ -50,9 +51,25 @@ def validate():
     for p in (ROOT/'config/quality-gates.json',ROOT/'standards/registry.json'):
         try:json.loads(p.read_text())
         except Exception as exc:errors.append(f'{p}: malformed JSON: {exc}')
+    try:
+        mapping=json.loads((ROOT/'governance/cobit/cobit2019-crosswalk.json').read_text())
+        objectives=mapping['objectives']
+        ids=[x['cobit2019_id'] for x in objectives]
+        if len(ids)!=len(set(ids)): errors.append('Duplicate COBIT 2019 crosswalk objective')
+        for x in objectives:
+            if x['cobit7_equivalence'] != 'not-verified' or x['cobit7_objective_id'] is not None:
+                errors.append('COBIT 7 equivalence must remain unverified unless formally reviewed')
+            for name in x['skills']:
+                if name not in declared:errors.append('Unknown mapped skill: '+name)
+        gp=json.loads((ROOT/'config/governance-policy.json').read_text())
+        policy=json.loads((ROOT/'config/quality-gates.json').read_text())
+        for profile in gp['governance_required_profiles']:
+            if not set(gp['required_governance_gates']).issubset(policy['profiles'][profile]['required_gates']):
+                errors.append('Missing governance gates in '+profile)
+    except (ValueError,KeyError,OSError) as exc:errors.append('Governance registry invalid: '+str(exc))
     return errors
 if __name__=='__main__':
     issues=validate()
     for issue in issues: print('ERROR:',issue)
     if issues:sys.exit(1)
-    print('PASS: 12 skills, metadata, references, index, schemas and registry linted.')
+    print(f'PASS: {len(json.loads((ROOT/"skills/index.json").read_text())["skills"])} skills, references, governance mapping, schemas and registry linted.')

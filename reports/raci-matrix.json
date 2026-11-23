@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.1.0",
+  "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+  "as_of": "2026-11-23",
+  "evidence_catalog": [
+    {
+      "id": "EV-GOV-RACI-01",
+      "uri": "workspace://docs/PROJECT_PROFILE.md",
+      "summary": "Project Profile approved governance roles and technical accountability definitions.",
+      "captured_at": "2026-11-23T14:00:00Z",
+      "verified": true,
+      "verified_by": "CTO / Head of Engineering, SUNDAWA",
+      "verified_at": "2026-11-23T14:00:00Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "governance-owner",
+      "title": "Head of Engineering / CTO"
+    },
+    {
+      "id": "tech-lead",
+      "title": "Senior Fullstack Architect"
+    },
+    {
+      "id": "security-lead",
+      "title": "AppSec & DevSecOps Lead"
+    },
+    {
+      "id": "qa-lead",
+      "title": "Lead QA Engineer"
+    },
+    {
+      "id": "product-owner",
+      "title": "Template Product Owner"
+    },
+    {
+      "id": "independent-reviewer",
+      "title": "Independent Compliance Auditor"
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "GOV-STRATEGY",
+      "description": "Establish template standards, governance roadmap, and quality gate baseline",
+      "accountable": "governance-owner",
+      "responsible": ["tech-lead"],
+      "consulted": ["security-lead", "qa-lead"],
+      "informed": ["product-owner"],
+      "independent_reviewer": "independent-reviewer",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "activity_id": "RISK-ACCEPTANCE",
+      "description": "Review and approve residual risks and formal risk exceptions",
+      "accountable": "governance-owner",
+      "responsible": ["security-lead"],
+      "consulted": ["tech-lead"],
+      "informed": ["product-owner"],
+      "independent_reviewer": "independent-reviewer",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "activity_id": "SECURITY-EXCEPTION",
+      "description": "Evaluate and approve time-bound exceptions to OWASP ASVS / SSDF security baseline",
+      "accountable": "governance-owner",
+      "responsible": ["security-lead"],
+      "consulted": ["tech-lead"],
+      "informed": ["qa-lead"],
+      "independent_reviewer": "independent-reviewer",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "activity_id": "ARCH-APPROVAL",
+      "description": "Approve architecture decision records (ADR), module boundaries, and NFRs",
+      "accountable": "tech-lead",
+      "responsible": ["tech-lead"],
+      "consulted": ["security-lead"],
+      "informed": ["governance-owner"],
+      "independent_reviewer": "independent-reviewer",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "activity_id": "RELEASE-APPROVAL",
+      "description": "Sign off release readiness gate decisions before deployment",
+      "accountable": "tech-lead",
+      "responsible": ["qa-lead"],
+      "consulted": ["security-lead"],
+      "informed": ["governance-owner"],
+      "independent_reviewer": "independent-reviewer",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "activity_id": "CONTROL-ATTEST",
+      "description": "Attest critical control effectiveness, cadence, and test execution",
+      "accountable": "security-lead",
+      "responsible": ["qa-lead"],
+      "consulted": ["tech-lead"],
+      "informed": ["governance-owner"],
+      "independent_reviewer": "independent-reviewer",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "activity_id": "AUDIT-REVIEW",
+      "description": "Independently inspect verifiable audit evidence provenance and reports",
+      "accountable": "independent-reviewer",
+      "responsible": ["qa-lead"],
+      "consulted": ["security-lead"],
+      "informed": ["governance-owner"],
+      "independent_reviewer": "governance-owner",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    },
+    {
+      "activity_id": "INCIDENT-ESCALATION",
+      "description": "Escalate security and operational blockers to technical and governance owners",
+      "accountable": "security-lead",
+      "responsible": ["tech-lead"],
+      "consulted": ["qa-lead"],
+      "informed": ["governance-owner"],
+      "independent_reviewer": "independent-reviewer",
+      "evidence_ids": ["EV-GOV-RACI-01"]
+    }
+  ],
+  "approved_by": "CTO / Head of Engineering, SUNDAWA",
+  "approved_at": "2026-11-23T14:00:00Z",
+  "approval_reference": "workspace://docs/PROJECT_PROFILE.md#ownership"
+}

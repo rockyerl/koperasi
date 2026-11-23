@@ -141,6 +141,20 @@
       "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
       "type": "guideline",
       "usage_note": "Checklist ancaman pipeline dan konfigurasi CI/CD"
+    },
+    "COBIT-7": {
+      "title": "COBIT 7 — Governance of Enterprise Information and Technology",
+      "version": "7 (released 2026-11-19)",
+      "url": "https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform",
+      "type": "governance-framework",
+      "usage_note": "ISACA 2026 governance target. Do not manufacture official maturity scores, objective equivalences or COBIT 7 assessment results. Obtain authorized ISACA material for detailed practices and assessment."
+    },
+    "COBIT-2019": {
+      "title": "COBIT 2019 governance and management objectives",
+      "version": "2019",
+      "url": "https://www.isaca.org/resources/news-and-trends/industry-news/2019/employing-cobit-2019-for-enterprise-governance-strategy",
+      "type": "governance-framework",
+      "usage_note": "Compatibility crosswalk only. 2019 IDs and labels are not asserted to be unchanged in COBIT 7. Mapping is internal and provisional."
     }
   }
 }

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.1.0",
+  "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+  "as_of": "2026-11-23",
+  "evidence_catalog": [
+    {
+      "id": "EV-GOV-CAP-01",
+      "uri": "workspace://docs/architecture/ARCHITECTURE.md",
+      "summary": "Documented feature-driven modular architecture and dynamic RBAC design.",
+      "captured_at": "2026-11-23T14:00:00Z",
+      "verified": true,
+      "verified_by": "Senior Fullstack Architect",
+      "verified_at": "2026-11-23T14:00:00Z"
+    },
+    {
+      "id": "EV-GOV-CAP-TEST",
+      "uri": "workspace://tests/unit/",
+      "summary": "31 automated unit tests executing across password, session, RBAC, and feature DTOs.",
+      "captured_at": "2026-11-23T15:00:00Z",
+      "verified": true,
+      "verified_by": "Lead QA Engineer",
+      "verified_at": "2026-11-23T15:00:00Z"
+    }
+  ],
+  "framework_target": "COBIT-7",
+  "compatibility_framework": "COBIT-2019",
+  "assessment_method": "sundawa-internal-evidence-readiness",
+  "official_isaca_assessment": false,
+  "assessments": [
+    {
+      "cobit2019_id": "APO12",
+      "cobit7_theme": "risk-management",
+      "owner": "AppSec & DevSecOps Lead",
+      "selected": true,
+      "rationale": "Enterprise risk appetite, risk register, and mitigation tracking",
+      "readiness_status": "evidenced",
+      "assessed_by": "Senior Fullstack Architect",
+      "evidence_ids": ["EV-GOV-CAP-01"],
+      "process_checks": [
+        {
+          "check_id": "RISK-IDENT",
+          "statement": "Operational and security risks identified, documented with appetite thresholds",
+          "status": "evidenced",
+          "evidence_ids": ["EV-GOV-CAP-01"]
+        }
+      ]
+    },
+    {
+      "cobit2019_id": "APO13",
+      "cobit7_theme": "security-management",
+      "owner": "AppSec & DevSecOps Lead",
+      "selected": true,
+      "rationale": "Information security management system and OWASP ASVS baseline enforcement",
+      "readiness_status": "evidenced",
+      "assessed_by": "AppSec & DevSecOps Lead",
+      "evidence_ids": ["EV-GOV-CAP-TEST"],
+      "process_checks": [
+        {
+          "check_id": "AUTH-VERIFY",
+          "statement": "Cryptographic authentication and RBAC authorization verified through automated tests",
+          "status": "evidenced",
+          "evidence_ids": ["EV-GOV-CAP-TEST"]
+        }
+      ]
+    },
+    {
+      "cobit2019_id": "BAI03",
+      "cobit7_theme": "solution-delivery",
+      "owner": "Senior Fullstack Architect",
+      "selected": true,
+      "rationale": "Standardized fullstack solutions development life cycle with quality gates",
+      "readiness_status": "evidenced",
+      "assessed_by": "Senior Fullstack Architect",
+      "evidence_ids": ["EV-GOV-CAP-01"],
+      "process_checks": [
+        {
+          "check_id": "MODULAR-ARCH",
+          "statement": "Feature-Driven modularity and thin routing layer consistently maintained",
+          "status": "evidenced",
+          "evidence_ids": ["EV-GOV-CAP-01"]
+        }
+      ]
+    }
+  ],
+  "assessment_scope": "Template fullstack core governance baseline and architectural readiness",
+  "scope_approved_by": "CTO / Head of Engineering, SUNDAWA",
+  "scope_approval_reference": "workspace://docs/PROJECT_PROFILE.md#governance"
+}

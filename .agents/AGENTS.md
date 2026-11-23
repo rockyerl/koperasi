@@ -22,8 +22,14 @@ When asked to review, validate, test or audit software:
 - GitHub Actions / deployment / supply-chain → `cicd-security-auditor`
 - Proving compliance or release evidence → `audit-evidence-validator`
 
+- COBIT 7 governance / risk / RACI / process readiness / monitoring → `cobit-governance-auditor`; validate four records and evaluate governance gates for enterprise or regulated projects.
+
 ## Important
 
 - A skill file is an instruction set, not proof that any testing was performed.
 - `examples/` are deliberately synthetic; never paste their URIs into live project reports.
 - Standards and controls must be verified through official current sources, respecting licensing.
+
+## v1.1 governance precedence
+
+Before enterprise/regulated release, read `governance/GOVERNANCE-OPERATING-MODEL.md`, `config/governance-policy.json` and `governance/cobit/README.md`. Never infer exact COBIT 7 objective matches from the compatibility crosswalk, report self-assigned maturity scores, or treat `REVIEW` as permission to deploy. Governance artifacts are mandatory for these profiles; generate missing-evidence blockers rather than fabricated approvals.

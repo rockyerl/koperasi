@@ -98,23 +98,24 @@ Pada halaman login (`/login`), terdapat tombol cepat satu klik untuk menguji ket
 
 Sesuai standar SUNDAWA Bagian 12, repositori ini menyediakan perintah terstandarisasi:
 
-| Perintah               | Fungsi / Tujuan                                                                         |
-| ---------------------- | --------------------------------------------------------------------------------------- |
-| `pnpm dev`             | Menjalankan server aplikasi Next.js lokal                                               |
-| `pnpm build`           | Membangun artefak produksi yang teroptimasi                                             |
-| `pnpm start`           | Menjalankan build produksi secara lokal                                                 |
-| `pnpm lint`            | Menjalankan analisis statis kode menggunakan ESLint                                     |
-| `pnpm typecheck`       | Menjalankan verifikasi tipe TypeScript (`tsc --noEmit`)                                 |
-| `pnpm format`          | Menerapkan format kode standar menggunakan Prettier                                     |
-| `pnpm format:check`    | Memverifikasi kepatuhan format kode tanpa mengubah berkas                               |
-| `pnpm test`            | Menjalankan suite pengujian unit & integrasi menggunakan Vitest                         |
-| `pnpm db:push`         | Menerapkan skema Drizzle langsung ke database SQLite                                    |
-| `pnpm db:generate`     | Menghasilkan berkas migrasi SQL untuk deployment produksi                               |
-| `pnpm db:seed`         | Mengisi data awal izin, menu, role, dan akun demo                                       |
-| `pnpm db:studio`       | Membuka Drizzle Studio GUI di peramban untuk inspeksi database                          |
-| `pnpm skills:validate` | Memvalidasi struktur, skema, metadata, dan checklist 12 AI Skills Pack                  |
-| `pnpm gates:evaluate`  | Mengevaluasi fail-closed Quality Gates terhadap laporan audit di `reports/`             |
-| `pnpm check`           | **Quality Gate:** Menjalankan `format:check`, `lint`, `typecheck`, dan `test` sekaligus |
+| Perintah                   | Fungsi / Tujuan                                                                         |
+| -------------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev`                 | Menjalankan server aplikasi Next.js lokal                                               |
+| `pnpm build`               | Membangun artefak produksi yang teroptimasi                                             |
+| `pnpm start`               | Menjalankan build produksi secara lokal                                                 |
+| `pnpm lint`                | Menjalankan analisis statis kode menggunakan ESLint                                     |
+| `pnpm typecheck`           | Menjalankan verifikasi tipe TypeScript (`tsc --noEmit`)                                 |
+| `pnpm format`              | Menerapkan format kode standar menggunakan Prettier                                     |
+| `pnpm format:check`        | Memverifikasi kepatuhan format kode tanpa mengubah berkas                               |
+| `pnpm test`                | Menjalankan suite pengujian unit & integrasi menggunakan Vitest                         |
+| `pnpm db:push`             | Menerapkan skema Drizzle langsung ke database SQLite                                    |
+| `pnpm db:generate`         | Menghasilkan berkas migrasi SQL untuk deployment produksi                               |
+| `pnpm db:seed`             | Mengisi data awal izin, menu, role, dan akun demo                                       |
+| `pnpm db:studio`           | Membuka Drizzle Studio GUI di peramban untuk inspeksi database                          |
+| `pnpm skills:validate`     | Memvalidasi struktur, skema, metadata, dan checklist 13 AI Skills Pack                  |
+| `pnpm governance:evaluate` | Mengevaluasi kelengkapan 4 artefak tata kelola dan 4 Governance Quality Gates           |
+| `pnpm gates:evaluate`      | Mengevaluasi fail-closed Quality Gates terhadap laporan audit di `reports/`             |
+| `pnpm check`               | **Quality Gate:** Menjalankan `format:check`, `lint`, `typecheck`, dan `test` sekaligus |
 
 ---
 
@@ -122,12 +123,12 @@ Sesuai standar SUNDAWA Bagian 12, repositori ini menyediakan perintah terstandar
 
 ```text
 com.template/
-├── .agents/                     # 🤖 SUNDAWA AI Engineering Skills Pack (v1.0.0)
-│   ├── skills/                  # 12 Modular Agent Skills (visual-antislop, security, dll.)
-│   ├── standards/               # Registry standar resmi (ISO 25010, ASVS, WCAG, dll.)
-│   ├── schemas/                 # JSON Schemas (audit-report, gate-decision, test-cases)
-│   ├── config/                  # Kebijakan Quality Gates (prototype, web, api, enterprise)
-│   ├── governance/              # Aturan operasi (OPERATING-RULES.md, intake)
+├── .agents/                     # 🤖 SUNDAWA AI Engineering Skills Pack (v1.1.0 Governance Edition)
+│   ├── skills/                  # 13 Modular Agent Skills (cobit, security, cicd, db, dll.)
+│   ├── standards/               # Registry standar resmi (ISO 25010, ASVS, WCAG, COBIT, dll.)
+│   ├── schemas/                 # JSON Schemas (audit-report, risk, raci, capability, monitoring)
+│   ├── config/                  # Kebijakan Quality Gates & Governance Policy
+│   ├── governance/              # Aturan operasi (OPERATING-RULES.md, COBIT crosswalk)
 │   └── scripts/                 # Validasi offline & evaluasi gerbang kualitas
 ├── .github/
 │   ├── workflows/ci.yml         # Otomasi CI Quality Gate
@@ -188,9 +189,9 @@ com.template/
 
 ---
 
-## 🤖 SUNDAWA AI Engineering Skills Pack (v1.0.0)
+## 🤖 SUNDAWA AI Engineering Skills Pack (v1.1.0 — Governance & Compliance Edition)
 
-Repositori ini telah dilengkapi dengan **12 Modular Agent Skills** di direktori `.agents/skills/` yang kompatibel dengan Google Antigravity dan standar Agent Skills:
+Repositori ini telah dilengkapi dengan **13 Modular Agent Skills** di direktori `.agents/skills/` yang kompatibel dengan Google Antigravity dan standar Agent Skills:
 
 | Skill                      | Fokus Pekerjaan                                                       | Standar Acuan                               |
 | -------------------------- | --------------------------------------------------------------------- | ------------------------------------------- |
@@ -206,16 +207,35 @@ Repositori ini telah dilengkapi dengan **12 Modular Agent Skills** di direktori 
 | `iso27001-gap-auditor`     | Kesiapan ISMS dan evaluasi celah kontrol Annex A                      | ISO/IEC 27001:2022+Amd1:2024                |
 | `cicd-security-auditor`    | Integritas pipeline CI/CD, supply chain, dan hardening GitHub Actions | NIST SSDF, OWASP CI/CD, ISO 27001           |
 | `audit-evidence-validator` | Validasi keaslian, timeliness, dan provenance bukti audit             | ISO 19011:2026, ISO 27001, NIST SSDF        |
+| `cobit-governance-auditor` | Tata kelola COBIT 7 / 2019, RACI, Risk, Kapabilitas & Kontrol Live    | COBIT 2019, COBIT 7 Bridge, ISO 38500       |
 
-### Validasi & Quality Gate Evaluation
+### Validasi & Evaluasi Tata Kelola (Governance & Quality Gates)
 
 ```bash
-# Validasi integritas seluruh modul skills pack
+# 1. Validasi integritas seluruh modul skills pack (13 skills, schemas, crosswalk, policy)
 pnpm skills:validate
 
-# Evaluasi Quality Gates berbasis profile (prototype | web | api | enterprise | regulated)
-pnpm gates:evaluate --profile web --reports reports/clean-code-auditor.json reports/security-auditor.json --out reports/gate-decision.json
+# 2. Evaluasi 4 catatan tata kelola (Risk, RACI, Capability, Control Monitoring)
+pnpm governance:evaluate
+
+# 3. Evaluasi Quality Gates berbasis profile (prototype | web | api | enterprise | regulated)
+pnpm gates:evaluate --profile enterprise \
+  --reports reports/architecture-reviewer.json reports/clean-code-auditor.json reports/database-auditor.json reports/security-auditor.json reports/ui-ux-auditor.json reports/cobit-governance-auditor.json \
+  --risk reports/risk-register.json \
+  --raci reports/raci-matrix.json \
+  --assessment reports/capability-assessment.json \
+  --monitoring reports/control-monitoring.json \
+  --out reports/gate-decision.json
 ```
+
+### 📋 4 Catatan Tata Kelola Wajib (Governance Records)
+
+Pada profil enterprise & regulated, sistem memverifikasi 4 catatan tata kelola yang terikat dengan bukti terverifikasi:
+
+1. **`risk-register.json` (`GOV-RISK`):** Daftar risiko proyek teridentifikasi, skor keparahan, kepemilikan definitif, status mitigasi, dan tautan bukti pengujian.
+2. **`raci-matrix.json` (`GOV-RACI`):** Matriks tanggung jawab (Responsible, Accountable, Consulted, Informed) dengan pemisahan peran independen antara pelaksana teknis dan penilai/auditor.
+3. **`capability-assessment.json` (`GOV-CAPABILITY`):** Penilaian kapabilitas proses terhadap sasaran tata kelola (misal: APO12 Manajemen Risiko, APO13 Keamanan, BAI03 Solusi) berbasis bukti artefak.
+4. **`control-monitoring.json` (`GOV-MONITOR`):** Pemantauan kontrol operasional langsung (`live`), interval kedaluwarsa pengecekan berkala, dan rekam jejak bukti monitoring.
 
 ---
 

@@ -1,97 +1,137 @@
 # SUNDAWA AI ENGINEERING SKILLS PACK
 
-**Version:** 1.0.0 • **Baseline checked:** 23 November 2026 • **Language:** Indonesian with engineering terms in English.
+**Version 1.1.0 — Governance & Compliance Edition** • Reviewed 23 November 2026 • **13 agent skills, COBIT 7 target / COBIT 2019 compatibility**
 
-Repository 12 modular Agent Skills (each a `SKILL.md` + supporting `references/checklist.md`) to standardize UI/UX, BA/SA validation, architecture, code, database, QA, AppSec, ISO 27001 readiness, CI/CD and audit evidence validation.
+Repository-ready AI-assisted engineering review system: 12 existing engineering/QA/ISO skills plus `cobit-governance-auditor`, with risk register, approved RACI, internal process evidence-readiness review, continuous control monitoring, release gates and machine-readable contracts.
 
-## Quick start
+> **Scope notice:** Agent skills instruct reviews; **no analysis has been performed on Sundawa's live projects, code, ISMS, control operations or actual approval records.** The demonstration JSON is synthetic and intentionally blocked. ISO and COBIT licensing, scope, evidence quality, authorized audit and real human sign-off are separate obligations. This pack does **not** certify ISO or implement ISACA's official COBIT 7 assessment model.
+
+## Getting started
+
+Install Python 3.10+ and dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/validate_pack.py
 python -m unittest discover -s tests -v
-python scripts/validate_artifact.py --schema audit-report --file examples/audit-report.example.json
-python scripts/validate_artifact.py --schema test-cases --file examples/test-cases.example.json
-python scripts/validate_artifact.py --schema iso-control-assessment --file examples/iso-control-assessment.example.json
-python scripts/evaluate_gates.py --profile web --reports examples/audit-report.example.json --out /tmp/sundawa-gate-decision.json
 ```
 
-Expected: lint/schema tests success; gate evaluator intentionally produces **BLOCK** for example because a single example contains missing mandatory evidence. `examples/` are synthetic fixtures, **not actual audit evidence**.
+Validate supplied **non-production examples**:
 
-## Install skill for coding agent
+```bash
+python scripts/validate_governance.py --kind risk-register --file examples/risk-register.example.json
+python scripts/validate_governance.py --kind raci-matrix --file examples/raci-matrix.example.json
+python scripts/validate_governance.py --kind capability-assessment --file examples/capability-assessment.example.json
+python scripts/validate_governance.py --kind control-monitoring --file examples/control-monitoring.example.json
+```
 
-Use the skill-loading configuration supported by the target agent; don't assume every agent supports the same auto-discovery path. For many Agent Skills-compatible agents, copy the whole subdirectory (including `references/`) under their configured skills directory. Keep `standards`, `schemas`, `config`, `governance`, and `scripts` accessible at matching relative paths. **Best default:** mount or copy **this complete repo** into the target workspace so relative references resolve. If only individual `skills/<name>/` folders are copied, update the common-path references before use.
+Run governance readiness evaluation:
 
-Read the canonical [Agent Skills specification](https://agentskills.io/specification) for format rules and host-specific instructions for discovery. The pack is not self-executing: agents must be configured to load and invoke each skill, and tool access is contextual.
+```bash
+python scripts/evaluate_governance.py \
+  --risk examples/risk-register.example.json \
+  --raci examples/raci-matrix.example.json \
+  --assessment examples/capability-assessment.example.json \
+  --monitoring examples/control-monitoring.example.json \
+  --out reports/governance-demo.json
+```
 
-## Skill directory
+**Expected:** `BLOCK` and CLI exit code `1`. Reports are missing verified evidence and human approval. CLI `2` is used for `REVIEW`, which is **not** automatic authorization. Never interpret a successful JSON schema check as compliance.
 
-| Skill | Job | Key references |
-|---|---|---|
-| `visual-antislop` | Visual consistency and distinct product UI | HCD, SQuaRE, WCAG |
-| `ui-ux-auditor` | Heuristic + accessibility inspection | ISO 9241, WCAG 2.2 |
-| `requirements-validator` | SRS/BRD quality + RTM | ISO 29148, 12207 |
-| `architecture-reviewer` | Architectural views/ADRs and NFRs | ISO 42010, 25010 |
-| `clean-code-auditor` | Defect risk and code health | ISO 25010, NIST SSDF |
-| `database-auditor` | Integrity, migrations, query performance | ISO 25010, ISO 27001 |
-| `bug-hunter` | Repro, root cause, retest | ISO 29119, WSTG |
-| `test-case-generator` | Risk-based test design + RTM | ISO 29119, 29148 |
-| `security-auditor` | Authorized ASVS/WSTG verification | ASVS 5.0.0, NIST SSDF |
-| `iso27001-gap-auditor` | ISMS/SoA/control gap assessment | ISO 27001:2022+Amd1:2024 |
-| `cicd-security-auditor` | Pipeline supply chain and release integrity | NIST SSDF, OWASP CI/CD |
-| `audit-evidence-validator` | Audit evidence confidence and provenance | ISO 19011:2026 |
+Connect governance gates to existing technical release evidence:
 
-## Repository tree
+```bash
+python scripts/evaluate_gates.py --profile enterprise \
+  --reports examples/audit-report.example.json \
+  --risk examples/risk-register.example.json \
+  --raci examples/raci-matrix.example.json \
+  --assessment examples/capability-assessment.example.json \
+  --monitoring examples/control-monitoring.example.json \
+  --out reports/enterprise-demo.json
+```
+
+This also yields `BLOCK` (missing technical checks + governance evidence). For `prototype`, `web` and `api`, governance artifacts are optional; for **enterprise** and **regulated**, all four governance data inputs are mandatory to clear governance gates. The CLI never emits an approved `PASS`; all evidenced gates still require independent `REVIEW` and a separate authorized human approval process.
+
+## Skills
+
+| Domain | Skills |
+|---|---|
+| Product experience | `visual-antislop`, `ui-ux-auditor` |
+| Business and systems | `requirements-validator`, `architecture-reviewer` |
+| Engineering | `clean-code-auditor`, `database-auditor` |
+| Testing | `bug-hunter`, `test-case-generator` |
+| Security | `security-auditor`, `cicd-security-auditor` |
+| Assurance | `iso27001-gap-auditor`, `audit-evidence-validator` |
+| IT governance | **`cobit-governance-auditor`** |
+
+Each skill has an independent `SKILL.md` and supporting `references/checklist.md`. `AGENTS.md` acts as a router. Agents must be configured separately to discover these skills; having a folder does not run tests by itself.
+
+## Repository structure
 
 ```text
 sundawa-ai-engineering-skills-pack/
-├── README.md
+├── AGENTS.md                         # agent routing
 ├── skills/
-│   ├── index.json
-│   ├── visual-antislop/{SKILL.md,references/checklist.md}
-│   ├── ui-ux-auditor/{SKILL.md,references/checklist.md}
-│   ├── requirements-validator/{SKILL.md,references/checklist.md}
-│   ├── architecture-reviewer/{SKILL.md,references/checklist.md}
-│   ├── clean-code-auditor/{SKILL.md,references/checklist.md}
-│   ├── database-auditor/{SKILL.md,references/checklist.md}
-│   ├── bug-hunter/{SKILL.md,references/checklist.md}
-│   ├── test-case-generator/{SKILL.md,references/checklist.md}
-│   ├── security-auditor/{SKILL.md,references/checklist.md}
-│   ├── iso27001-gap-auditor/{SKILL.md,references/checklist.md}
-│   ├── cicd-security-auditor/{SKILL.md,references/checklist.md}
-│   └── audit-evidence-validator/{SKILL.md,references/checklist.md}
-├── standards/{registry.json,README.md,decision-matrix.md}
-├── schemas/{audit-report.schema.json,test-cases.schema.json,
-│            iso-control-assessment.schema.json,gate-decision.schema.json}
-├── config/quality-gates.json
-├── governance/OPERATING-RULES.md
-├── examples/*.example.json
-├── scripts/{validate_pack.py,validate_artifact.py,evaluate_gates.py}
+│   ├── index.json                    # 13 registered skills
+│   └── <each-skill>/
+│       ├── SKILL.md
+│       └── references/checklist.md
+├── governance/
+│   ├── GOVERNANCE-OPERATING-MODEL.md
+│   ├── CAPABILITY-ASSESSMENT.md
+│   ├── RISK-METHODOLOGY.md
+│   ├── RACI.md
+│   ├── CONTINUOUS-COMPLIANCE.md
+│   ├── IMPLEMENTATION-ROADMAP.md
+│   ├── cobit/cobit2019-crosswalk.json
+│   └── ...existing engineering operating guides
+├── config/
+│   ├── governance-policy.json
+│   └── quality-gates.json
+├── schemas/
+│   ├── audit-report.schema.json
+│   ├── test-cases.schema.json
+│   ├── iso-control-assessment.schema.json
+│   ├── gate-decision.schema.json
+│   ├── risk-register.schema.json
+│   ├── raci-matrix.schema.json
+│   ├── capability-assessment.schema.json
+│   ├── control-monitoring.schema.json
+│   └── governance-gate-results.schema.json
+├── examples/                          # synthetic, never real audit evidence
+├── scripts/
+│   ├── validate_pack.py
+│   ├── validate_artifact.py
+│   ├── validate_governance.py
+│   ├── evaluate_governance.py
+│   └── evaluate_gates.py
 ├── tests/
+├── standards/registry.json
 └── .github/workflows/validate-skills.yml
 ```
 
-## Run protocol (agent)
+## COBIT rollout principles
 
-1. Choose one or more skills from objective, **never** imply a review was performed solely because skill exists.
-2. Collect scope/authorization/project version, standards applicability, explicit inputs and missing evidence.
-3. Execute safe, authorized checks. Static review is allowed, but clearly differentiated from run-time execution.
-4. Produce a valid schema artifact with `findings`, `evidence`, `limitations`, and `gate_results`.
-5. Independent reviewer validates claims and approves decisions.
-6. Quality gate evaluation is **fail-closed** on missing critical gates, with manual sign-off for release.
+- **Target:** ISACA COBIT 7, officially released 19 November 2026. It has updated objectives, organization-role guidance, expanded AI scenarios, new design factors and an enhanced assessment model. See [ISACA official release](https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform).
+- **Compatibility:** 17 selectively relevant **COBIT 2019** governance/management objectives are mapped to the 13 skills. All COBIT 7 objective equivalences are explicitly `not-verified`. Consult [crosswalk](governance/cobit/cobit2019-crosswalk.json).
+- **Assessments:** the included `capability-assessment` is **Sundawa internal evidence-readiness**, not ISACA's official COBIT 7 performance/capability scoring. Formal assessments require the correct ISACA materials and human practitioners.
+- **Controls:** use licensed ISO editions and current OWASP/NIST references as applicable, not as an inferred compliance badge. ISMS and certification require their actual scope, statements of applicability and independent audit as appropriate.
+- **Commercial licensing:** read [ISACA's COBIT licensing and access](https://www.isaca.org/resources/cobit) before selling COBIT-branded consulting/assessment services or embedding protected ISACA content in commercial deliverables.
 
-## Profiles
+## Governance quality gates
 
-See `config/quality-gates.json`: `prototype`, `web`, `api`, `enterprise`, `regulated`. These are **internal suggested thresholds** to be tailored to a project's risk assessment; they are not requirements lifted verbatim from standards.
+`GOV-RISK`, `GOV-RACI`, `GOV-CAPABILITY`, `GOV-MONITOR` are **Sundawa internal gates**. They evaluate documented risks, accountabilities, process-check coverage and time-bound control tests; not official COBIT objectives or certification assessments. Any missing mandatory governance record -> gate `not-tested`, overall release `BLOCK`; failed and overdue critical checks also block. Even four passing gates only produce `REVIEW` and need human authorization.
 
-## How to use ISO mapping
+## How to adapt for a real project
 
-ISO references indicate the relevant standard and edition, **not a claim of compliance**. Review official licensed texts, client obligations and ISMS scope before mapping detailed clause/control IDs. AI outputs are preliminary evidence analysis and cannot replace a formal management-system audit or accredited certification.
+1. Select risk profile and applicable requirements with an authorized executive sponsor.
+2. Approve governance scope, decision rights, risk appetite and evidence retention/classification.
+3. Copy example JSON into private project repository, **replace every synthetic datum** and make evidence references point to access-controlled records with independent checks.
+4. Review goal/objective selection against actual COBIT 7 licensed publications; verify 2019 compatibility mapping before claiming equivalence.
+5. Run specialized skills on actual work products; use source commit/build/environment IDs.
+6. Validate JSON and evaluate gates, investigate discrepancies, capture corrective actions.
+7. Obtain independent review, documented exception approvals and final authorized release decision outside these scripts.
 
-## Rules for keeping this pack fresh
+## Security and licensing
 
-- Review standards and OWASP releases quarterly and at project kickoff; update registry + changelog.
-- Version changes to SKILL.md and schema must include test updates and review.
-- Evaluate on synthetic vulnerable fixtures and correct fixtures; monitor false positives/false negatives.
-- Preserve confidential audit material outside the repository; only opaque evidence references in reports.
-- No automatic CI deployment or destructive action generated by this pack.
+Do not store PII, customer secrets, exploit details or raw restricted audit evidence in this example repository. Validate URLs/hashes and access in the enterprise evidence vault. The source code and brief framework metadata here are original internal work; no licensed ISO normative text or proprietary COBIT activities are reproduced. See [LICENSE-NOTICE.md](LICENSE-NOTICE.md).
