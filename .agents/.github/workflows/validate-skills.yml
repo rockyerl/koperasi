@@ -1,0 +1,25 @@
+name: Validate Sundawa AI Skills
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout (immutable ref)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Validate pack structure
+        run: python3 scripts/validate_pack.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate synthetic examples
+        run: |
+          python3 scripts/validate_artifact.py --schema audit-report --file examples/audit-report.example.json
+          python3 scripts/validate_artifact.py --schema test-cases --file examples/test-cases.example.json
+          python3 scripts/validate_artifact.py --schema iso-control-assessment --file examples/iso-control-assessment.example.json

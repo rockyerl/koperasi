@@ -50,6 +50,7 @@ export function Sidebar({ categories, currentUser }: SidebarProps) {
         </Link>
         <button
           onClick={() => setIsOpenMobile(false)}
+          aria-label="Tutup navigasi"
           className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
         >
           <X className="w-5 h-5" />
@@ -149,6 +150,7 @@ export function Sidebar({ categories, currentUser }: SidebarProps) {
       <div className="lg:hidden fixed top-3 left-4 z-40">
         <button
           onClick={() => setIsOpenMobile(true)}
+          aria-label="Buka navigasi menu"
           className="p-2 rounded-lg bg-slate-900 text-white shadow-lg border border-slate-700"
         >
           <Menu className="w-5 h-5" />

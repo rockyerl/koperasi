@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-UX-20261123-01",
+  "skill": "ui-ux-auditor",
+  "generated_at": "2026-11-23T15:32:00.000Z",
+  "scope": {
+    "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+    "target": "Frontend UI Primitives & Navigation Drawer",
+    "commit": "e5cb8d474db359b8b3ae26feeef85f8b2679fdd1",
+    "environment": "local-development",
+    "authorized": true,
+    "exclusions": ["Third-party external map tiles in Leaflet", "Print stylesheet media queries"]
+  },
+  "method": "static-review",
+  "standards_used": ["ISO-9241-210", "ISO-25010", "WCAG-2.2"],
+  "evidence": [
+    {
+      "id": "E-UX-MODAL-01",
+      "kind": "source",
+      "uri": "workspace://src/shared/components/modal.tsx",
+      "summary": "Accessible Modal dialog primitive implementing aria-modal, role='dialog', keyboard escape listener, and focus management.",
+      "captured_at": "2026-11-23T15:00:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-UX-FORM-01",
+      "kind": "source",
+      "uri": "workspace://src/features/auth/components/login-form.tsx",
+      "summary": "Accessible form markup with explicit label association, required field markers, aria-describedby for errors, and high-contrast focus rings.",
+      "captured_at": "2026-11-23T15:00:00.000Z",
+      "access": "internal"
+    }
+  ],
+  "findings": [
+    {
+      "id": "UX-001-INFO",
+      "title": "WCAG 2.2 AA compliant modal and form accessibility verified",
+      "severity": "info",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "Shared modal primitive and authentication form provide accessible ARIA attributes, semantic structure, and visible focus indicators.",
+      "location": "src/shared/components/modal.tsx",
+      "standard_refs": ["WCAG-2.2"],
+      "evidence_ids": ["E-UX-MODAL-01"],
+      "recommendation": "Continue using shared modal and badge primitives for all future UI modal dialogs."
+    }
+  ],
+  "limitations": [
+    "Evaluated via static source review; automated headless screen reader testing recommended for major release candidates."
+  ],
+  "gate_results": [
+    {
+      "gate_id": "UX-A11Y",
+      "status": "pass",
+      "rationale": "Modal primitives and critical forms conform to WCAG 2.2 AA semantic structure, focus visibility, and ARIA roles.",
+      "evidence_ids": ["E-UX-MODAL-01", "E-UX-FORM-01"]
+    },
+    {
+      "gate_id": "EVIDENCE",
+      "status": "pass",
+      "rationale": "UI/UX assertions cite verified component source code in shared UI primitives.",
+      "evidence_ids": ["E-UX-MODAL-01", "E-UX-FORM-01"]
+    }
+  ],
+  "release_recommendation": "pass",
+  "reviewed_by": "Sundawa UI/UX Auditor"
+}

@@ -98,21 +98,23 @@ Pada halaman login (`/login`), terdapat tombol cepat satu klik untuk menguji ket
 
 Sesuai standar SUNDAWA Bagian 12, repositori ini menyediakan perintah terstandarisasi:
 
-| Perintah            | Fungsi / Tujuan                                                                         |
-| ------------------- | --------------------------------------------------------------------------------------- |
-| `pnpm dev`          | Menjalankan server aplikasi Next.js lokal                                               |
-| `pnpm build`        | Membangun artefak produksi yang teroptimasi                                             |
-| `pnpm start`        | Menjalankan build produksi secara lokal                                                 |
-| `pnpm lint`         | Menjalankan analisis statis kode menggunakan ESLint                                     |
-| `pnpm typecheck`    | Menjalankan verifikasi tipe TypeScript (`tsc --noEmit`)                                 |
-| `pnpm format`       | Menerapkan format kode standar menggunakan Prettier                                     |
-| `pnpm format:check` | Memverifikasi kepatuhan format kode tanpa mengubah berkas                               |
-| `pnpm test`         | Menjalankan suite pengujian unit & integrasi menggunakan Vitest                         |
-| `pnpm db:push`      | Menerapkan skema Drizzle langsung ke database SQLite                                    |
-| `pnpm db:generate`  | Menghasilkan berkas migrasi SQL untuk deployment produksi                               |
-| `pnpm db:seed`      | Mengisi data awal izin, menu, role, dan akun demo                                       |
-| `pnpm db:studio`    | Membuka Drizzle Studio GUI di peramban untuk inspeksi database                          |
-| `pnpm check`        | **Quality Gate:** Menjalankan `format:check`, `lint`, `typecheck`, dan `test` sekaligus |
+| Perintah               | Fungsi / Tujuan                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev`             | Menjalankan server aplikasi Next.js lokal                                               |
+| `pnpm build`           | Membangun artefak produksi yang teroptimasi                                             |
+| `pnpm start`           | Menjalankan build produksi secara lokal                                                 |
+| `pnpm lint`            | Menjalankan analisis statis kode menggunakan ESLint                                     |
+| `pnpm typecheck`       | Menjalankan verifikasi tipe TypeScript (`tsc --noEmit`)                                 |
+| `pnpm format`          | Menerapkan format kode standar menggunakan Prettier                                     |
+| `pnpm format:check`    | Memverifikasi kepatuhan format kode tanpa mengubah berkas                               |
+| `pnpm test`            | Menjalankan suite pengujian unit & integrasi menggunakan Vitest                         |
+| `pnpm db:push`         | Menerapkan skema Drizzle langsung ke database SQLite                                    |
+| `pnpm db:generate`     | Menghasilkan berkas migrasi SQL untuk deployment produksi                               |
+| `pnpm db:seed`         | Mengisi data awal izin, menu, role, dan akun demo                                       |
+| `pnpm db:studio`       | Membuka Drizzle Studio GUI di peramban untuk inspeksi database                          |
+| `pnpm skills:validate` | Memvalidasi struktur, skema, metadata, dan checklist 12 AI Skills Pack                  |
+| `pnpm gates:evaluate`  | Mengevaluasi fail-closed Quality Gates terhadap laporan audit di `reports/`             |
+| `pnpm check`           | **Quality Gate:** Menjalankan `format:check`, `lint`, `typecheck`, dan `test` sekaligus |
 
 ---
 
@@ -120,8 +122,16 @@ Sesuai standar SUNDAWA Bagian 12, repositori ini menyediakan perintah terstandar
 
 ```text
 com.template/
+├── .agents/                     # 🤖 SUNDAWA AI Engineering Skills Pack (v1.0.0)
+│   ├── skills/                  # 12 Modular Agent Skills (visual-antislop, security, dll.)
+│   ├── standards/               # Registry standar resmi (ISO 25010, ASVS, WCAG, dll.)
+│   ├── schemas/                 # JSON Schemas (audit-report, gate-decision, test-cases)
+│   ├── config/                  # Kebijakan Quality Gates (prototype, web, api, enterprise)
+│   ├── governance/              # Aturan operasi (OPERATING-RULES.md, intake)
+│   └── scripts/                 # Validasi offline & evaluasi gerbang kualitas
 ├── .github/
 │   ├── workflows/ci.yml         # Otomasi CI Quality Gate
+│   ├── workflows/validate-skills.yml # Otomasi validasi AI Skills
 │   ├── CODEOWNERS               # Kebijakan kepemilikan kode
 │   └── PULL_REQUEST_TEMPLATE.md # Standar review PR SUNDAWA
 ├── docs/
@@ -175,6 +185,37 @@ com.template/
 1. **Zero Secret in Repository:** Berkas `.env` tidak pernah dikomit ke repositori.
 2. **Server Authority:** Validasi dan izin ditegakkan secara mutlak di sisi server.
 3. **Structured Audit Trail:** Setiap mutasi pengguna dan role dicatat secara permanen dengan actor, action, timestamp, dan detail perubahan tanpa membocorkan rahasia.
+
+---
+
+## 🤖 SUNDAWA AI Engineering Skills Pack (v1.0.0)
+
+Repositori ini telah dilengkapi dengan **12 Modular Agent Skills** di direktori `.agents/skills/` yang kompatibel dengan Google Antigravity dan standar Agent Skills:
+
+| Skill                      | Fokus Pekerjaan                                                       | Standar Acuan                               |
+| -------------------------- | --------------------------------------------------------------------- | ------------------------------------------- |
+| `visual-antislop`          | Konsistensi visual, layout ritmik, anti-slop generic UI               | ISO 9241-210, ISO 25010, WCAG 2.2           |
+| `ui-ux-auditor`            | Evaluasi interaksi UX, form errors, aksesibilitas keyboard & kontras  | ISO 9241-210, WCAG 2.2, ISO 29148           |
+| `requirements-validator`   | Validasi kelengkapan BRD/SRS, RTM, acceptance criteria terukur        | ISO 29148, ISO 12207, ISO 25010             |
+| `architecture-reviewer`    | Review arsitektur, boundary modul, NFR, dan ADR                       | ISO 42010, ISO 25010, NIST SSDF             |
+| `clean-code-auditor`       | Analisis maintainability, hygiene kode, dan sanitasi                  | ISO 25010, ISO 12207, NIST SSDF, OWASP ASVS |
+| `database-auditor`         | Validasi skema, migration safety, query performance, RBAC integrity   | ISO 25010, ISO 27001, NIST SSDF             |
+| `bug-hunter`               | Triage defek, reproduksi terisolasi, retest pasca perbaikan           | ISO 29119, OWASP WSTG, ISO 25010            |
+| `test-case-generator`      | Generator test case berbasis risiko dengan traceability matriks       | ISO 29119, ISO 29148, OWASP ASVS            |
+| `security-auditor`         | Audit keamanan aplikasi terotorisasi (ASVS 5.0.0, WSTG)               | OWASP ASVS 5.0.0, OWASP WSTG                |
+| `iso27001-gap-auditor`     | Kesiapan ISMS dan evaluasi celah kontrol Annex A                      | ISO/IEC 27001:2022+Amd1:2024                |
+| `cicd-security-auditor`    | Integritas pipeline CI/CD, supply chain, dan hardening GitHub Actions | NIST SSDF, OWASP CI/CD, ISO 27001           |
+| `audit-evidence-validator` | Validasi keaslian, timeliness, dan provenance bukti audit             | ISO 19011:2026, ISO 27001, NIST SSDF        |
+
+### Validasi & Quality Gate Evaluation
+
+```bash
+# Validasi integritas seluruh modul skills pack
+pnpm skills:validate
+
+# Evaluasi Quality Gates berbasis profile (prototype | web | api | enterprise | regulated)
+pnpm gates:evaluate --profile web --reports reports/clean-code-auditor.json reports/security-auditor.json --out reports/gate-decision.json
+```
 
 ---
 

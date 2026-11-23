@@ -1,0 +1,51 @@
+name: Validate Sundawa AI Skills
+on:
+  pull_request:
+  push:
+    branches: [main, master, develop]
+permissions:
+  contents: read
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Install Node Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Skills Pack (TypeScript Runner)
+        run: pnpm skills:validate
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python Dependencies
+        run: python3 -m pip install -r .agents/requirements.txt
+
+      - name: Validate Pack Structure (Python)
+        run: python3 .agents/scripts/validate_pack.py
+
+      - name: Run Python Unit Tests
+        run: python3 -m unittest discover -s .agents/tests -v
+
+      - name: Validate Synthetic Examples (Python)
+        run: |
+          python3 .agents/scripts/validate_artifact.py --schema audit-report --file .agents/examples/audit-report.example.json
+          python3 .agents/scripts/validate_artifact.py --schema test-cases --file .agents/examples/test-cases.example.json
+          python3 .agents/scripts/validate_artifact.py --schema iso-control-assessment --file .agents/examples/iso-control-assessment.example.json

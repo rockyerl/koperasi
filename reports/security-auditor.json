@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-SEC-20261123-01",
+  "skill": "security-auditor",
+  "generated_at": "2026-11-23T15:31:00.000Z",
+  "scope": {
+    "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+    "target": "Authentication, Session Security & Dynamic RBAC Engine",
+    "commit": "e5cb8d474db359b8b3ae26feeef85f8b2679fdd1",
+    "environment": "local-development",
+    "authorized": true,
+    "exclusions": [
+      "External SSO third-party providers",
+      "Network/infrastructure layer DDoS simulation"
+    ]
+  },
+  "method": "automated-test",
+  "standards_used": ["OWASP-ASVS", "OWASP-WSTG", "NIST-SSDF", "ISO-27001"],
+  "evidence": [
+    {
+      "id": "E-SEC-AUTH-01",
+      "kind": "test-run",
+      "uri": "workspace://tests/unit/password.test.ts",
+      "summary": "Password hashing verification: bcryptjs salt rounds=10, rejection of invalid password comparisons, prevention of plaintext leakage.",
+      "captured_at": "2026-11-23T15:28:30.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-SEC-SESSION-01",
+      "kind": "test-run",
+      "uri": "workspace://tests/unit/session.test.ts",
+      "summary": "Cryptographic session token verification: Jose HS256 signature verification, rejection of expired and tampered tokens.",
+      "captured_at": "2026-11-23T15:28:30.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-SEC-RBAC-01",
+      "kind": "test-run",
+      "uri": "workspace://tests/unit/rbac.test.ts",
+      "summary": "Multi-layer RBAC permission checking: superadmin wildcard bypass, granular permission evaluation, denying unauthorized access.",
+      "captured_at": "2026-11-23T15:28:30.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-SEC-ARCH-01",
+      "kind": "document",
+      "uri": "workspace://docs/architecture/adr/ADR-001-stack-auth-and-rbac.md",
+      "summary": "ADR-001 documenting architecture decision, threat model, and defense-in-depth security baseline.",
+      "captured_at": "2026-11-23T15:00:00.000Z",
+      "access": "internal"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SEC-001-INFO",
+      "title": "Defense-in-depth server-side RBAC verification passed",
+      "severity": "info",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "Server actions enforce requireAuth and requirePermission on all mutations (user create/edit/delete, role modifications).",
+      "location": "src/features/users/actions.ts:requireAuth",
+      "standard_refs": ["OWASP-ASVS"],
+      "evidence_ids": ["E-SEC-RBAC-01"],
+      "recommendation": "Preserve server-side mutation protection on any future feature additions."
+    }
+  ],
+  "limitations": [
+    "Security evaluation executed on local test suite; production SSL/TLS termination and WAF rules are managed at ingress."
+  ],
+  "gate_results": [
+    {
+      "gate_id": "SEC-SCOPE",
+      "status": "pass",
+      "rationale": "Security assessment scope authorized and documented against approved project profile.",
+      "evidence_ids": ["E-SEC-ARCH-01"]
+    },
+    {
+      "gate_id": "SEC-VERIFY",
+      "status": "pass",
+      "rationale": "OWASP ASVS controls verified for password hashing, session signature integrity, and dynamic RBAC.",
+      "evidence_ids": ["E-SEC-AUTH-01", "E-SEC-SESSION-01", "E-SEC-RBAC-01"]
+    },
+    {
+      "gate_id": "REQ-TRACE",
+      "status": "pass",
+      "rationale": "Authentication, authorization, and RBAC requirements traced to ADR-001 and Project Profile specifications.",
+      "evidence_ids": ["E-SEC-ARCH-01"]
+    },
+    {
+      "gate_id": "EVIDENCE",
+      "status": "pass",
+      "rationale": "Every security claim is supported by executed test-run or architectural evidence.",
+      "evidence_ids": ["E-SEC-AUTH-01", "E-SEC-SESSION-01", "E-SEC-RBAC-01"]
+    }
+  ],
+  "release_recommendation": "pass",
+  "reviewed_by": "Sundawa Security Auditor"
+}

@@ -32,6 +32,9 @@ jobs:
       - name: Run Quality Gate Checks (Prettier, ESLint, TypeScript, Vitest)
         run: pnpm check
 
+      - name: Validate AI Engineering Skills Pack
+        run: pnpm skills:validate
+
       - name: Setup Test SQLite Database & Seed
         run: |
           pnpm db:push

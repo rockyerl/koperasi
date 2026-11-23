@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "profile": "enterprise",
+  "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+  "reviewed_at": "2026-11-23T08:41:06.781Z",
+  "overall": "REVIEW",
+  "gates": [
+    {
+      "id": "REQ-TRACE",
+      "status": "pass",
+      "evidence_ids": ["E-SEC-ARCH-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "ARCH-REVIEW",
+      "status": "pass",
+      "evidence_ids": ["E-ARC-ADR-01", "E-ARC-DOC-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "TEST-RESULTS",
+      "status": "pass",
+      "evidence_ids": ["E-CCA-TEST-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "SEC-SCOPE",
+      "status": "pass",
+      "evidence_ids": ["E-SEC-ARCH-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "SEC-VERIFY",
+      "status": "pass",
+      "evidence_ids": ["E-SEC-AUTH-01", "E-SEC-RBAC-01", "E-SEC-SESSION-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "DB-SAFETY",
+      "status": "pass",
+      "evidence_ids": ["E-DBA-SCHEMA-01", "E-DBA-SEED-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "BUILD-INTEGRITY",
+      "status": "pass",
+      "evidence_ids": ["E-CCA-LINT-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "EVIDENCE",
+      "status": "pass",
+      "evidence_ids": [
+        "E-ARC-ADR-01",
+        "E-ARC-DOC-01",
+        "E-CCA-LINT-01",
+        "E-CCA-TEST-01",
+        "E-DBA-SCHEMA-01",
+        "E-DBA-SEED-01",
+        "E-SEC-AUTH-01",
+        "E-SEC-RBAC-01",
+        "E-SEC-SESSION-01",
+        "E-UX-FORM-01",
+        "E-UX-MODAL-01"
+      ],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    },
+    {
+      "id": "RISK-OWNER",
+      "status": "pass",
+      "evidence_ids": ["E-ARC-ADR-01", "E-ARC-DOC-01"],
+      "reason": "All supplied reports claiming this gate report pass with evidence IDs; verify provenance independently."
+    }
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "Evaluated on local Node.js / pnpm runtime; staging server performance metrics not yet captured.",
+    "Security evaluation executed on local test suite; production SSL/TLS termination and WAF rules are managed at ingress.",
+    "Evaluated via static source review; automated headless screen reader testing recommended for major release candidates.",
+    "Evaluated on LibSQL/SQLite local driver; migration generation verified via drizzle-kit push.",
+    "Evaluated against current polyrepo template codebase.",
+    "All provided technical gates passed; awaiting independent evidence review and human release sign-off."
+  ],
+  "approver": null
+}

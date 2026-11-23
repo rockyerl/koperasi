@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-ARC-20261123-01",
+  "skill": "architecture-reviewer",
+  "generated_at": "2026-11-23T15:37:00.000Z",
+  "scope": {
+    "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+    "target": "Feature-Driven Modular Architecture & ADR Baseline",
+    "commit": "e5cb8d474db359b8b3ae26feeef85f8b2679fdd1",
+    "environment": "local-development",
+    "authorized": true,
+    "exclusions": ["Third-party external services outside repository boundary"]
+  },
+  "method": "document-review",
+  "standards_used": ["ISO-25010", "ISO-12207", "NIST-SSDF"],
+  "evidence": [
+    {
+      "id": "E-ARC-DOC-01",
+      "kind": "document",
+      "uri": "workspace://docs/architecture/ARCHITECTURE.md",
+      "summary": "Feature-driven architecture documentation outlining routing layer, vertical slices, shared primitives, and data access layers.",
+      "captured_at": "2026-11-23T15:00:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-ARC-ADR-01",
+      "kind": "document",
+      "uri": "workspace://docs/architecture/adr/ADR-001-stack-auth-and-rbac.md",
+      "summary": "Architecture Decision Record for Next.js App Router, LibSQL/SQLite Drizzle ORM, Jose JWT auth, and dynamic RBAC.",
+      "captured_at": "2026-11-23T15:00:00.000Z",
+      "access": "internal"
+    }
+  ],
+  "findings": [
+    {
+      "id": "ARC-001-INFO",
+      "title": "Strict feature-driven slice separation verified",
+      "severity": "info",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "Features encapsulate components, services, repositories, and actions with explicit public interfaces (index.ts). Routing pages act as thin orchestrators.",
+      "location": "src/features/",
+      "standard_refs": ["ISO-25010"],
+      "evidence_ids": ["E-ARC-DOC-01"],
+      "recommendation": "Maintain modular vertical slices for any future feature development."
+    }
+  ],
+  "limitations": ["Evaluated against current polyrepo template codebase."],
+  "gate_results": [
+    {
+      "gate_id": "ARCH-REVIEW",
+      "status": "pass",
+      "rationale": "Architecture follows Sundawa Feature-Driven standard, documented with ADR-001 and clear module boundaries.",
+      "evidence_ids": ["E-ARC-DOC-01", "E-ARC-ADR-01"]
+    },
+    {
+      "gate_id": "RISK-OWNER",
+      "status": "pass",
+      "rationale": "Risk ownership, governance, and enterprise classification documented in PROJECT_PROFILE.md and ADR-001.",
+      "evidence_ids": ["E-ARC-DOC-01", "E-ARC-ADR-01"]
+    },
+    {
+      "gate_id": "EVIDENCE",
+      "status": "pass",
+      "rationale": "Architectural conclusions cite verified ADR and ARCHITECTURE documentation.",
+      "evidence_ids": ["E-ARC-DOC-01", "E-ARC-ADR-01"]
+    }
+  ],
+  "release_recommendation": "pass",
+  "reviewed_by": "Sundawa Architecture Reviewer"
+}
