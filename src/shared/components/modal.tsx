@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useId } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +21,9 @@ export function Modal({
   children,
   maxWidth = "lg",
 }: ModalProps) {
+  const titleId = useId();
+  const descId = useId();
+
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape" && isOpen) {
@@ -51,29 +54,37 @@ export function Modal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200"
+      aria-labelledby={titleId}
+      aria-describedby={description ? descId : undefined}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sundawa-navy/65 backdrop-blur-[2px] animate-in fade-in duration-150"
     >
       <div
         className={cn(
-          "w-full bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]",
+          "w-full bg-white rounded-xl shadow-xl border border-sundawa-border overflow-hidden flex flex-col max-h-[90dvh]",
           maxWidthClasses[maxWidth]
         )}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+        <div className="flex items-start justify-between gap-3 px-6 py-4 border-b border-sundawa-border bg-sundawa-bg/60">
           <div>
-            <h3 id="modal-title" className="text-lg font-semibold text-slate-900">
+            <h3 id={titleId} className="text-base font-bold text-sundawa-text">
               {title}
             </h3>
-            {description && <p className="text-sm text-slate-500 mt-0.5">{description}</p>}
+            {description && (
+              <p id={descId} className="text-xs text-sundawa-muted mt-0.5">
+                {description}
+              </p>
+            )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog"
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            className="min-h-11 min-w-11 -mr-2 -my-1.5 inline-flex items-center justify-center rounded-lg text-sundawa-muted hover:text-sundawa-text hover:bg-slate-200/70 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
         <div className="p-6 overflow-y-auto">{children}</div>

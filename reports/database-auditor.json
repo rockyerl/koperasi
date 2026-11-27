@@ -1,65 +1,81 @@
 {
   "schema_version": "1.0.0",
-  "run_id": "RUN-DBA-20261123-01",
+  "run_id": "RUN-DBA-20261126-02",
   "skill": "database-auditor",
-  "generated_at": "2026-11-23T15:36:00.000Z",
+  "generated_at": "2026-11-26T14:38:36.000Z",
   "scope": {
     "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
-    "target": "Drizzle ORM Schema & SQLite / LibSQL Persistence Layer",
-    "commit": "e5cb8d474db359b8b3ae26feeef85f8b2679fdd1",
+    "target": "SIKO Single-Branch KSP & Accounting Drizzle SQLite/LibSQL Layer",
+    "commit": "a356dcb4f46b3840b4bc7ede86dba0a91398b057",
     "environment": "local-development",
     "authorized": true,
-    "exclusions": ["Production cloud-hosted Turso / LibSQL replica clusters"]
+    "exclusions": ["Production cloud-hosted Turso / LibSQL multi-region replica clusters"]
   },
-  "method": "static-review",
+  "method": "controlled-test",
   "standards_used": ["ISO-25010", "ISO-27001", "NIST-SSDF"],
   "evidence": [
     {
-      "id": "E-DBA-SCHEMA-01",
+      "id": "E-DBA-SCHEMA-02",
       "kind": "source",
       "uri": "workspace://src/db/schema.ts",
-      "summary": "Type-safe Drizzle schema defining roles, permissions, rolePermissions with cascade deletes, users with foreign keys, and auditLogs.",
-      "captured_at": "2026-11-23T15:00:00.000Z",
+      "summary": "Drizzle SQLite schema with foreign key cascade constraints, monthlySalary & interestMethod market KSP columns, and 31 workload-targeted B-tree composite indexes including idx_inst_member_status and idx_savings_member_status.",
+      "captured_at": "2026-11-27T08:40:00.000Z",
       "access": "internal"
     },
     {
-      "id": "E-DBA-SEED-01",
+      "id": "E-DBA-PRAGMA-01",
       "kind": "source",
-      "uri": "workspace://src/db/seed.ts",
-      "summary": "Deterministic seed script creating standard permissions, navigation menus, default roles, and bcrypt hashed demo accounts.",
-      "captured_at": "2026-11-23T15:00:00.000Z",
+      "uri": "workspace://src/db/index.ts",
+      "summary": "Local SQLite connection initialization applying WAL journal_mode, synchronous=NORMAL, foreign_keys=ON, busy_timeout=5000ms, 20MB page cache, and MEMORY temp_store.",
+      "captured_at": "2026-11-26T14:38:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-DBA-SQLAGG-01",
+      "kind": "source",
+      "uri": "workspace://src/features/accounting/service.ts",
+      "summary": "SQL GROUP BY pushdown for Trial Balance / Financial Reports, AP Simpanan member liabilities, AR Pinjaman unpaid installments, and atomic db.transaction() boundaries in auto-journal.ts.",
+      "captured_at": "2026-11-26T14:38:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-DBA-BENCH-01",
+      "kind": "test-run",
+      "uri": "workspace://tests/unit/ksp-performance.test.ts",
+      "summary": "Verified EXPLAIN QUERY PLAN shift from full table SCAN + TEMP B-TREE ORDER BY to SEARCH/SCAN USING INDEX (idx_savings_type_date, idx_inst_loan_status_due, idx_jline_journal, idx_jrn_date_created, idx_nav_active_sort, idx_audit_created_at). 100-iteration composite service benchmark improved from 1830.28ms (18.303ms/iter) before optimization to 1016.73ms (10.167ms/iter, -44.5% latency) on local LibSQL.",
+      "captured_at": "2026-11-26T14:38:36.000Z",
       "access": "internal"
     }
   ],
   "findings": [
     {
-      "id": "DBA-001-INFO",
-      "title": "Foreign key cascade rules and relational integrity verified",
+      "id": "DBA-001-PERF",
+      "title": "Eliminated full table scans, N+1 role/settlement queries, and unatomic multi-table writes",
       "severity": "info",
       "confidence": "high",
-      "status": "confirmed",
-      "description": "Role permissions junction table enforces cascade delete on role/permission references. User table enforces foreign key constraints to roles.",
-      "location": "src/db/schema.ts:rolePermissions",
+      "status": "resolved",
+      "description": "Replaced full-table JS scans in dashboard and accounting services with SQL SUM/CASE/GROUP BY, eliminated 2*R+1 N+1 queries in roles repository, added composite B-tree indexes verified via EXPLAIN QUERY PLAN, and wrapped multi-table mutations (journals, loan disbursements, settlements) in db.transaction().",
+      "location": "src/db/schema.ts, src/features/accounting/service.ts, src/features/dashboard/service.ts, src/features/roles/repository.ts",
       "standard_refs": ["ISO-25010"],
-      "evidence_ids": ["E-DBA-SCHEMA-01"],
-      "recommendation": "Maintain cascade delete protection when adding future junction tables."
+      "evidence_ids": ["E-DBA-SCHEMA-02", "E-DBA-SQLAGG-01", "E-DBA-BENCH-01"],
+      "recommendation": "Re-evaluate query plans under 100k+ row staging datasets before cloud production cutover."
     }
   ],
   "limitations": [
-    "Evaluated on LibSQL/SQLite local driver; migration generation verified via drizzle-kit push."
+    "Evaluated on local LibSQL/SQLite file database; cloud network RTT and Turso replica failover RPO/RTO require staging verification (not-tested locally)."
   ],
   "gate_results": [
     {
       "gate_id": "DB-SAFETY",
       "status": "pass",
-      "rationale": "Database schema employs type-safe Drizzle definitions, explicit relational constraints, foreign keys, and deterministic seeding.",
-      "evidence_ids": ["E-DBA-SCHEMA-01", "E-DBA-SEED-01"]
+      "rationale": "All schema changes are additive non-destructive B-tree indexes; multi-row financial mutations enforce db.transaction() atomicity and parameterized Drizzle bindings.",
+      "evidence_ids": ["E-DBA-SCHEMA-02", "E-DBA-PRAGMA-01", "E-DBA-SQLAGG-01", "E-DBA-BENCH-01"]
     },
     {
       "gate_id": "EVIDENCE",
       "status": "pass",
-      "rationale": "Database audit claims reference verified schema and seeding sources.",
-      "evidence_ids": ["E-DBA-SCHEMA-01", "E-DBA-SEED-01"]
+      "rationale": "Every performance and integrity claim cites verified source files, EXPLAIN QUERY PLAN outputs, and before/after timing measurements.",
+      "evidence_ids": ["E-DBA-SCHEMA-02", "E-DBA-BENCH-01"]
     }
   ],
   "release_recommendation": "pass",

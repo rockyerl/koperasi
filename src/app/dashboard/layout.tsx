@@ -3,21 +3,25 @@ import { requireAuth } from "@/lib/auth/context";
 import { getDynamicSidebarNavigation, Sidebar, Header } from "@/features/navigation";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  // 1. Enforce Server-Side Authentication (BE-03, SEC-07)
   const session = await requireAuth();
-
-  // 2. Fetch dynamic sidebar navigation strictly for this user's role
   const dynamicCategories = await getDynamicSidebarNavigation(session);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans antialiased text-slate-800">
-      {/* Dynamic Sidebar */}
+    <div className="flex min-h-screen bg-sundawa-bg font-sans antialiased text-sundawa-text">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-sundawa-navy focus:text-white focus:font-semibold focus:shadow-lg"
+      >
+        Lewati ke konten utama
+      </a>
+
       <Sidebar categories={dynamicCategories} currentUser={session} />
 
-      {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         <Header currentUser={session} />
-        <main className="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto">{children}</main>
+        <main id="main-content" className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
+          {children}
+        </main>
       </div>
     </div>
   );

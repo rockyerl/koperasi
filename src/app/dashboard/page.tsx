@@ -1,25 +1,10 @@
 import React from "react";
-import { requireAuth, hasPermission } from "@/lib/auth/context";
-import { getUsers } from "@/features/users";
-import { getRoles } from "@/features/roles";
-import { DashboardOverview } from "@/features/dashboard";
+import { requirePermission } from "@/lib/auth/context";
+import { DashboardOverview, getKspDashboardMetrics } from "@/features/dashboard";
 
 export default async function DashboardPage() {
-  const session = await requireAuth();
+  const session = await requirePermission("dashboard.view");
+  const metrics = await getKspDashboardMetrics();
 
-  const allUsers = await getUsers();
-  const allRoles = await getRoles();
-
-  const canManageUsers = hasPermission(session, "users.read");
-  const canManageRoles = hasPermission(session, "roles.read");
-
-  return (
-    <DashboardOverview
-      session={session}
-      allUsers={allUsers}
-      allRoles={allRoles}
-      canManageUsers={canManageUsers}
-      canManageRoles={canManageRoles}
-    />
-  );
+  return <DashboardOverview session={session} metrics={metrics} />;
 }

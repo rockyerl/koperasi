@@ -57,7 +57,7 @@ export function UserCreateModal({
             name="name"
             required
             placeholder="Contoh: Ahmad Hidayat"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800"
           />
         </div>
 
@@ -70,7 +70,7 @@ export function UserCreateModal({
             name="email"
             required
             placeholder="user@sundawa.id"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800"
           />
         </div>
 
@@ -83,7 +83,7 @@ export function UserCreateModal({
             name="password"
             required
             placeholder="Minimal 8 karakter, 1 huruf kapital, 1 angka"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800"
           />
           <p className="text-[11px] text-slate-400 mt-1">
             Sandi minimal 8 karakter dengan kombinasi huruf kapital dan angka.
@@ -98,7 +98,7 @@ export function UserCreateModal({
             name="roleId"
             required
             defaultValue={roles[0]?.id}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 bg-white"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 bg-white"
           >
             {roles.map((r) => (
               <option key={r.id} value={r.id}>
@@ -114,7 +114,7 @@ export function UserCreateModal({
             name="isActive"
             id="create-isActive"
             defaultChecked
-            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
+            className="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300"
           />
           <label htmlFor="create-isActive" className="text-sm font-medium text-slate-700">
             Akun Aktif (Dapat langsung login)
@@ -132,7 +132,7 @@ export function UserCreateModal({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors disabled:opacity-50"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             <span>Simpan Pengguna</span>

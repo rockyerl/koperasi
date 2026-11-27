@@ -33,7 +33,7 @@ export function RolePermissionMatrix({
         <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
           Matriks Hak Akses & Menu Sidebar Dinamis
         </label>
-        <span className="text-xs text-purple-600 font-medium">
+        <span className="text-xs text-brand-700 font-semibold">
           {selectedPermIds.length} izin terpilih
         </span>
       </div>
@@ -43,13 +43,13 @@ export function RolePermissionMatrix({
           <div key={groupName} className="bg-white rounded-lg p-3 border border-slate-200">
             <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
               <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-indigo-500" />
+                <Layers className="w-3.5 h-3.5 text-brand-600" aria-hidden="true" />
                 {groupName}
               </span>
               <button
                 type="button"
                 onClick={() => onSelectAllInGroup(perms)}
-                className="text-[11px] font-semibold text-indigo-600 hover:underline"
+                className="text-[11px] font-semibold text-brand-600 hover:underline"
               >
                 Pilih Semua
               </button>
@@ -63,7 +63,7 @@ export function RolePermissionMatrix({
                     key={p.id}
                     className={`flex items-start gap-2.5 p-2 rounded-lg cursor-pointer transition-colors border text-xs ${
                       isChecked
-                        ? "bg-purple-50/50 border-purple-200 text-purple-900"
+                        ? "bg-brand-50/70 border-brand-200 text-sundawa-text"
                         : "border-transparent hover:bg-slate-50 text-slate-600"
                     }`}
                   >
@@ -71,7 +71,7 @@ export function RolePermissionMatrix({
                       type="checkbox"
                       checked={isChecked}
                       onChange={() => onTogglePermission(p.id)}
-                      className="w-4 h-4 mt-0.5 rounded text-purple-600 focus:ring-purple-500 border-slate-300"
+                      className="w-4 h-4 mt-0.5 rounded text-brand-600 focus:ring-brand-500 border-slate-300"
                     />
                     <div>
                       <span className="font-semibold block">{p.name}</span>

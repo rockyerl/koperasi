@@ -32,7 +32,21 @@ export async function requireAuth(): Promise<SessionPayload> {
 export async function requirePermission(permissionCode: string): Promise<SessionPayload> {
   const session = await requireAuth();
   if (!hasPermission(session, permissionCode)) {
+    if (session.roleCode === "MEMBER") {
+      redirect("/anggota");
+    }
     redirect("/dashboard/forbidden");
   }
   return session;
+}
+
+/**
+ * Require an authenticated KSP member session with a bound `memberId` (Closed-Loop Isolation).
+ */
+export async function requireMemberSession(): Promise<SessionPayload & { memberId: string }> {
+  const session = await requireAuth();
+  if (!hasPermission(session, "member.portal") || !session.memberId) {
+    redirect("/dashboard");
+  }
+  return session as SessionPayload & { memberId: string };
 }

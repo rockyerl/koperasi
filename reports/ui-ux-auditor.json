@@ -1,65 +1,107 @@
 {
   "schema_version": "1.0.0",
-  "run_id": "RUN-UX-20261123-01",
+  "run_id": "RUN-UX-20261127-01",
   "skill": "ui-ux-auditor",
-  "generated_at": "2026-11-23T15:32:00.000Z",
+  "generated_at": "2026-11-27T05:51:00.000Z",
   "scope": {
     "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
-    "target": "Frontend UI Primitives & Navigation Drawer",
-    "commit": "e5cb8d474db359b8b3ae26feeef85f8b2679fdd1",
+    "target": "SIKO KSP Sundawa Design System, Skip-Link Navigation, Accessible Modals, Forms & Streaming States",
+    "commit": "a356dcb4f46b3840b4bc7ede86dba0a91398b057",
     "environment": "local-development",
     "authorized": true,
-    "exclusions": ["Third-party external map tiles in Leaflet", "Print stylesheet media queries"]
+    "exclusions": ["Assistive hardware screen-reader lab sessions"]
   },
-  "method": "static-review",
-  "standards_used": ["ISO-9241-210", "ISO-25010", "WCAG-2.2"],
+  "method": "automated-test",
+  "standards_used": ["ISO-9241-210", "ISO-25010", "WCAG-2.2", "ISO-40500", "ISO-29148"],
   "evidence": [
+    {
+      "id": "E-UX-SHELL-01",
+      "kind": "source",
+      "uri": "workspace://src/app/dashboard/layout.tsx",
+      "summary": "Keyboard skip-to-content link (#main-content), Sundawa Navy sidebar with aria-expanded/aria-current='page' semantics, Escape-to-close mobile drawer, and 44px touch targets.",
+      "captured_at": "2026-11-27T05:51:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-UX-LOGIN-01",
+      "kind": "source",
+      "uri": "workspace://src/features/auth/components/login-form.tsx",
+      "summary": "Explicit <label htmlFor>, autoComplete attributes, role='alert' authentication feedback, 44px (min-h-11) inputs/buttons, and hidden demo accounts in production.",
+      "captured_at": "2026-11-27T05:51:00.000Z",
+      "access": "internal"
+    },
     {
       "id": "E-UX-MODAL-01",
       "kind": "source",
       "uri": "workspace://src/shared/components/modal.tsx",
-      "summary": "Accessible Modal dialog primitive implementing aria-modal, role='dialog', keyboard escape listener, and focus management.",
-      "captured_at": "2026-11-23T15:00:00.000Z",
+      "summary": "Accessible Modal primitive implementing role='dialog', aria-modal='true', useId() aria-labelledby/aria-describedby bindings, Escape/backdrop dismissal, and 44px close button.",
+      "captured_at": "2026-11-27T05:51:00.000Z",
       "access": "internal"
     },
     {
-      "id": "E-UX-FORM-01",
+      "id": "E-UX-LOADING-01",
       "kind": "source",
-      "uri": "workspace://src/features/auth/components/login-form.tsx",
-      "summary": "Accessible form markup with explicit label association, required field markers, aria-describedby for errors, and high-contrast focus rings.",
-      "captured_at": "2026-11-23T15:00:00.000Z",
+      "uri": "workspace://src/app/dashboard/loading.tsx",
+      "summary": "Streaming App Router route skeleton with role='status', aria-live='polite', aria-busy='true', and screen-reader status text.",
+      "captured_at": "2026-11-27T05:51:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-UX-TEST-01",
+      "kind": "test-run",
+      "uri": "workspace://tests/unit/sundawa-design-antislop.test.ts",
+      "summary": "Automated Vitest assertions verifying skip-to-content navigation, ARIA dialog semantics, pointer affordances, focus-visible rings, and WCAG 2.2 AA/AAA contrast ratios.",
+      "captured_at": "2026-11-27T05:51:00.000Z",
       "access": "internal"
     }
   ],
   "findings": [
     {
-      "id": "UX-001-INFO",
-      "title": "WCAG 2.2 AA compliant modal and form accessibility verified",
+      "id": "UX-001-PROMAX",
+      "title": "Upgraded shell, login, modals, and data views to Sundawa UI/UX Pro Max accessibility and hierarchy standards",
       "severity": "info",
       "confidence": "high",
-      "status": "confirmed",
-      "description": "Shared modal primitive and authentication form provide accessible ARIA attributes, semantic structure, and visible focus indicators.",
-      "location": "src/shared/components/modal.tsx",
-      "standard_refs": ["WCAG-2.2"],
-      "evidence_ids": ["E-UX-MODAL-01"],
-      "recommendation": "Continue using shared modal and badge primitives for all future UI modal dialogs."
+      "status": "resolved",
+      "description": "Added skip-to-content navigation, ARIA current/expanded/dialog bindings, explicit form labels, 44px touch targets on primary navigation and auth controls, print media stylesheet, and prefers-reduced-motion support.",
+      "location": "src/app/globals.css, src/app/dashboard/layout.tsx, src/features/navigation/components/sidebar.tsx, src/shared/components/modal.tsx",
+      "standard_refs": ["ISO-9241-210", "WCAG-2.2"],
+      "evidence_ids": [
+        "E-UX-SHELL-01",
+        "E-UX-LOGIN-01",
+        "E-UX-MODAL-01",
+        "E-UX-LOADING-01",
+        "E-UX-TEST-01"
+      ],
+      "recommendation": "Conduct manual keyboard and NVDA/VoiceOver assistive technology testing prior to regulated production release."
     }
   ],
   "limitations": [
-    "Evaluated via static source review; automated headless screen reader testing recommended for major release candidates."
+    "Automated unit assertions and static ARIA semantics review only; manual usability sessions and screen-reader testing (NVDA/JAWS/VoiceOver) are not-tested and required before claiming WCAG 2.2 AA conformance."
   ],
   "gate_results": [
     {
       "gate_id": "UX-A11Y",
       "status": "pass",
-      "rationale": "Modal primitives and critical forms conform to WCAG 2.2 AA semantic structure, focus visibility, and ARIA roles.",
-      "evidence_ids": ["E-UX-MODAL-01", "E-UX-FORM-01"]
+      "rationale": "Critical navigation shell, login form, modals, streaming skeletons, and error states implement semantic HTML, ARIA dialog/status roles, skip links, high-contrast Sundawa tokens, and non-color-only status badges.",
+      "evidence_ids": [
+        "E-UX-SHELL-01",
+        "E-UX-LOGIN-01",
+        "E-UX-MODAL-01",
+        "E-UX-LOADING-01",
+        "E-UX-TEST-01"
+      ]
     },
     {
       "gate_id": "EVIDENCE",
       "status": "pass",
-      "rationale": "UI/UX assertions cite verified component source code in shared UI primitives.",
-      "evidence_ids": ["E-UX-MODAL-01", "E-UX-FORM-01"]
+      "rationale": "All UI/UX observations reference verified workspace component files and automated test runs.",
+      "evidence_ids": [
+        "E-UX-SHELL-01",
+        "E-UX-LOGIN-01",
+        "E-UX-MODAL-01",
+        "E-UX-LOADING-01",
+        "E-UX-TEST-01"
+      ]
     }
   ],
   "release_recommendation": "pass",

@@ -29,11 +29,11 @@ export function RoleCardsGrid({ roles, canManage, onEdit, onDelete }: RoleCardsG
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
                       isSuperAdmin
-                        ? "bg-purple-100 text-purple-700 border border-purple-200"
+                        ? "bg-sundawa-navy text-sundawa-gold border border-sundawa-navy-light"
                         : "bg-slate-100 text-slate-700 border border-slate-200"
                     }`}
                   >
-                    <Shield className="w-5 h-5" />
+                    <Shield className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-base">{role.name}</h3>
@@ -42,7 +42,7 @@ export function RoleCardsGrid({ roles, canManage, onEdit, onDelete }: RoleCardsG
                 </div>
 
                 {role.isSystem && (
-                  <Badge variant="purple" className="text-[10px]">
+                  <Badge variant="gold" className="text-[10px]">
                     Sistem
                   </Badge>
                 )}
@@ -90,7 +90,7 @@ export function RoleCardsGrid({ roles, canManage, onEdit, onDelete }: RoleCardsG
                   <button
                     type="button"
                     onClick={() => onEdit(role)}
-                    className="p-1 rounded-md text-slate-500 hover:text-indigo-600 hover:bg-slate-200/60 transition-colors"
+                    className="p-1 rounded-md text-slate-500 hover:text-brand-600 hover:bg-slate-200/60 transition-colors"
                     title="Ubah Role & Permissions"
                   >
                     <Edit3 className="w-4 h-4" />

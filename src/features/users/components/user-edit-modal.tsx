@@ -56,7 +56,7 @@ export function UserEditModal({ user, onClose, roles, onSuccess, onError }: User
             name="name"
             required
             defaultValue={user.name}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800"
           />
         </div>
 
@@ -69,7 +69,7 @@ export function UserEditModal({ user, onClose, roles, onSuccess, onError }: User
             name="email"
             required
             defaultValue={user.email}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800"
           />
         </div>
 
@@ -81,7 +81,7 @@ export function UserEditModal({ user, onClose, roles, onSuccess, onError }: User
             type="password"
             name="password"
             placeholder="Kosongkan bila tidak ingin mengubah kata sandi"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800"
           />
         </div>
 
@@ -93,7 +93,7 @@ export function UserEditModal({ user, onClose, roles, onSuccess, onError }: User
             name="roleId"
             required
             defaultValue={user.roleId}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 bg-white"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 bg-white"
           >
             {roles.map((r) => (
               <option key={r.id} value={r.id}>
@@ -109,7 +109,7 @@ export function UserEditModal({ user, onClose, roles, onSuccess, onError }: User
             name="isActive"
             id="edit-isActive"
             defaultChecked={user.isActive}
-            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
+            className="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300"
           />
           <label htmlFor="edit-isActive" className="text-sm font-medium text-slate-700">
             Akun Aktif
@@ -127,7 +127,7 @@ export function UserEditModal({ user, onClose, roles, onSuccess, onError }: User
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors disabled:opacity-50"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             <span>Perbarui Data</span>

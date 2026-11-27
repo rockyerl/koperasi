@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-CICD-20261127-01",
+  "skill": "cicd-security-auditor",
+  "generated_at": "2026-11-27T05:47:00.000Z",
+  "scope": {
+    "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+    "target": "GitHub Actions CI Quality Gate, Multi-Stage Non-Root Dockerfile, Next.js Standalone Output & Health Readiness Probe",
+    "commit": "a356dcb4f46b3840b4bc7ede86dba0a91398b057",
+    "environment": "local-development",
+    "authorized": true,
+    "exclusions": [
+      "Cloud container registry Cosign/SLSA provenance signing",
+      "Kubernetes cluster network policy enforcement"
+    ]
+  },
+  "method": "static-review",
+  "standards_used": ["NIST-SSDF", "OWASP-CICD", "ISO-27001", "ISO-12207", "OWASP-ASVS"],
+  "evidence": [
+    {
+      "id": "E-CICD-GH-01",
+      "kind": "source",
+      "uri": "workspace://.github/workflows/ci.yml",
+      "summary": "GitHub Actions workflow enforcing least-privilege 'permissions: contents: read', concurrency cancellation, 15-minute job timeout, '--frozen-lockfile' deterministic installation, 'pnpm check', 'pnpm skills:validate', and 'pnpm build'.",
+      "captured_at": "2026-11-27T05:47:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-CICD-DOCKER-01",
+      "kind": "source",
+      "uri": "workspace://Dockerfile",
+      "summary": "Multi-stage Node 22 Alpine container running Next.js standalone server as non-root UID/GID 1001 (nextjs:nodejs) with built-in /api/health HTTP readiness check.",
+      "captured_at": "2026-11-27T05:47:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-CICD-IGNORE-01",
+      "kind": "source",
+      "uri": "workspace://.dockerignore",
+      "summary": "Excludes .env secrets, local SQLite database files (local.db*), .git history, and node_modules from Docker build context.",
+      "captured_at": "2026-11-27T05:47:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-CICD-HEALTH-01",
+      "kind": "test-run",
+      "uri": "workspace://tests/unit/production-readiness.test.ts",
+      "summary": "Automated unit tests verifying fail-closed production AUTH_SECRET enforcement and /api/health readiness endpoint response with Cache-Control: no-store.",
+      "captured_at": "2026-11-27T05:47:00.000Z",
+      "access": "internal"
+    }
+  ],
+  "findings": [
+    {
+      "id": "CICD-001-HARDEN",
+      "title": "Added least-privilege GITHUB_TOKEN permissions, job timeout, non-root Dockerfile, and secret build-context exclusions",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "resolved",
+      "description": "Hardened .github/workflows/ci.yml with explicit read-only token permissions and job timeout, added .dockerignore to prevent .env or local.db leakage into images, and created a non-root multi-stage Dockerfile with /api/health readiness probing.",
+      "location": ".github/workflows/ci.yml, Dockerfile, .dockerignore, src/app/api/health/route.ts",
+      "standard_refs": ["OWASP-CICD", "NIST-SSDF", "ISO-27001"],
+      "evidence_ids": ["E-CICD-GH-01", "E-CICD-DOCKER-01", "E-CICD-IGNORE-01", "E-CICD-HEALTH-01"],
+      "recommendation": "Pin third-party GitHub Action commit SHAs and enable container vulnerability scanning (Trivy) plus SBOM attestation in deployment pipelines before regulated cutover."
+    }
+  ],
+  "limitations": [
+    "Reviewed workflow YAML, Dockerfile, and local Next.js production build; live GitHub repository branch-protection settings and container registry image signing are not-tested locally."
+  ],
+  "gate_results": [
+    {
+      "gate_id": "BUILD-INTEGRITY",
+      "status": "pass",
+      "rationale": "CI pipeline enforces frozen lockfile installation, Prettier, ESLint, TypeScript, Vitest, skills schema validation, and production Next.js build under read-only token permissions.",
+      "evidence_ids": ["E-CICD-GH-01", "E-CICD-DOCKER-01", "E-CICD-IGNORE-01"]
+    },
+    {
+      "gate_id": "SEC-VERIFY",
+      "status": "pass",
+      "rationale": "Container runtime drops root privileges (USER nextjs), excludes local secrets/databases via .dockerignore, and enforces fail-closed AUTH_SECRET validation.",
+      "evidence_ids": ["E-CICD-DOCKER-01", "E-CICD-IGNORE-01", "E-CICD-HEALTH-01"]
+    },
+    {
+      "gate_id": "EVIDENCE",
+      "status": "pass",
+      "rationale": "All CI/CD and container hardening controls trace directly to verified repository configuration and automated tests.",
+      "evidence_ids": ["E-CICD-GH-01", "E-CICD-DOCKER-01", "E-CICD-IGNORE-01", "E-CICD-HEALTH-01"]
+    }
+  ],
+  "release_recommendation": "pass",
+  "reviewed_by": "Sundawa CI/CD Security Auditor"
+}

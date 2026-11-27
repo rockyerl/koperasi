@@ -13,7 +13,7 @@ export function AuditLogsView({ logs }: AuditLogsViewProps) {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <FileBarChart className="w-5 h-5 text-indigo-600" />
+          <FileBarChart className="w-5 h-5 text-brand-600" aria-hidden="true" />
           Laporan & Jejak Audit Sistem
         </h2>
         <p className="text-sm text-slate-500">
@@ -25,7 +25,7 @@ export function AuditLogsView({ logs }: AuditLogsViewProps) {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <span className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-            <Activity className="w-4 h-4 text-indigo-500" />
+            <Activity className="w-4 h-4 text-brand-600" aria-hidden="true" />
             20 Catatan Audit Terakhir
           </span>
           <span className="text-xs text-slate-400 flex items-center gap-1">

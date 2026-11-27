@@ -51,7 +51,7 @@ export function RoleManagementView({
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition-colors shadow-sm shadow-purple-500/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors shadow-sm"
           >
             <ShieldPlus className="w-4 h-4" />
             <span>Tambah Role Baru</span>

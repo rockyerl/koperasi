@@ -49,7 +49,7 @@ export function UserTable({
                 <tr key={user.id} className="hover:bg-slate-50/60 transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-indigo-50 text-indigo-600 font-bold flex items-center justify-center text-xs border border-indigo-100">
+                      <div className="w-9 h-9 rounded-full bg-sundawa-navy text-sundawa-gold font-bold flex items-center justify-center text-xs border border-sundawa-navy-light">
                         {user.name.charAt(0).toUpperCase()}
                       </div>
                       <div>
@@ -67,8 +67,8 @@ export function UserTable({
                   </td>
 
                   <td className="px-6 py-4">
-                    <Badge variant={user.role.code === "SUPER_ADMIN" ? "purple" : "default"}>
-                      <Shield className="w-3 h-3" />
+                    <Badge variant={user.role.code === "SUPER_ADMIN" ? "gold" : "default"}>
+                      <Shield className="w-3 h-3" aria-hidden="true" />
                       {user.role.name}
                     </Badge>
                   </td>
@@ -89,7 +89,7 @@ export function UserTable({
                         <button
                           type="button"
                           onClick={() => onEdit(user)}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-slate-100 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-slate-100 transition-colors"
                           title="Ubah Pengguna"
                         >
                           <Edit2 className="w-4 h-4" />

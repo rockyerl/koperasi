@@ -16,18 +16,64 @@ export interface RoleWithDetails extends Role {
 }
 
 export async function getAllRolesWithDetails(): Promise<RoleWithDetails[]> {
-  const allRoles = await db.select().from(roles).orderBy(asc(roles.createdAt));
-  const result: RoleWithDetails[] = [];
+  // Single-roundtrip parallel batch instead of 2*R + 1 N+1 queries
+  const [allRoles, userCounts, allRolePerms] = await Promise.all([
+    db.select().from(roles).orderBy(asc(roles.createdAt)),
+    db
+      .select({
+        roleId: users.roleId,
+        count: sql<number>`count(*)`,
+      })
+      .from(users)
+      .groupBy(users.roleId),
+    db
+      .select({
+        roleId: rolePermissions.roleId,
+        id: permissions.id,
+        code: permissions.code,
+        name: permissions.name,
+        group: permissions.group,
+        description: permissions.description,
+      })
+      .from(rolePermissions)
+      .innerJoin(permissions, eq(rolePermissions.permissionId, permissions.id)),
+  ]);
 
-  for (const role of allRoles) {
-    // Count users in this role
-    const [userCountResult] = await db
+  const countByRoleId = new Map<string, number>();
+  for (const row of userCounts) {
+    countByRoleId.set(row.roleId, Number(row.count || 0));
+  }
+
+  const permsByRoleId = new Map<string, Permission[]>();
+  for (const row of allRolePerms) {
+    const list = permsByRoleId.get(row.roleId) ?? [];
+    list.push({
+      id: row.id,
+      code: row.code,
+      name: row.name,
+      group: row.group,
+      description: row.description,
+    });
+    permsByRoleId.set(row.roleId, list);
+  }
+
+  return allRoles.map((role) => ({
+    ...role,
+    userCount: countByRoleId.get(role.id) ?? 0,
+    permissions: permsByRoleId.get(role.id) ?? [],
+  }));
+}
+
+export async function getRoleById(id: string): Promise<RoleWithDetails | null> {
+  const [role, userCountRows, rolePerms] = await Promise.all([
+    db.query.roles.findFirst({
+      where: eq(roles.id, id),
+    }),
+    db
       .select({ count: sql<number>`count(*)` })
       .from(users)
-      .where(eq(users.roleId, role.id));
-
-    // Get permissions for this role
-    const rolePerms = await db
+      .where(eq(users.roleId, id)),
+    db
       .select({
         id: permissions.id,
         code: permissions.code,
@@ -37,45 +83,14 @@ export async function getAllRolesWithDetails(): Promise<RoleWithDetails[]> {
       })
       .from(rolePermissions)
       .innerJoin(permissions, eq(rolePermissions.permissionId, permissions.id))
-      .where(eq(rolePermissions.roleId, role.id));
-
-    result.push({
-      ...role,
-      userCount: Number(userCountResult?.count || 0),
-      permissions: rolePerms,
-    });
-  }
-
-  return result;
-}
-
-export async function getRoleById(id: string): Promise<RoleWithDetails | null> {
-  const role = await db.query.roles.findFirst({
-    where: eq(roles.id, id),
-  });
+      .where(eq(rolePermissions.roleId, id)),
+  ]);
 
   if (!role) return null;
 
-  const [userCountResult] = await db
-    .select({ count: sql<number>`count(*)` })
-    .from(users)
-    .where(eq(users.roleId, role.id));
-
-  const rolePerms = await db
-    .select({
-      id: permissions.id,
-      code: permissions.code,
-      name: permissions.name,
-      group: permissions.group,
-      description: permissions.description,
-    })
-    .from(rolePermissions)
-    .innerJoin(permissions, eq(rolePermissions.permissionId, permissions.id))
-    .where(eq(rolePermissions.roleId, role.id));
-
   return {
     ...role,
-    userCount: Number(userCountResult?.count || 0),
+    userCount: Number(userCountRows[0]?.count || 0),
     permissions: rolePerms,
   };
 }
@@ -133,7 +148,6 @@ export async function updateRoleWithPermissions(
       })
       .where(eq(roles.id, id));
 
-    // Delete existing permissions for this role and re-insert
     await tx.delete(rolePermissions).where(eq(rolePermissions.roleId, id));
 
     if (permissionIds.length > 0) {

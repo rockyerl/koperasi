@@ -1,46 +1,48 @@
 import React from "react";
 import { LoginForm } from "@/features/auth";
-import { Layers, ShieldCheck } from "lucide-react";
+import { isNeonAuthConfigured } from "@/lib/auth/jwks";
+import { Landmark, ShieldCheck } from "lucide-react";
 
 export default function LoginPage() {
-  return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4 selection:bg-indigo-500 selection:text-white">
-      {/* Background Glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
-      </div>
+  const showDemoAccounts =
+    process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS === "true";
+  const neonAuthEnabled = isNeonAuthConfigured();
 
-      <div className="relative w-full max-w-md">
-        {/* Brand Logo & Header */}
+  return (
+    <main className="sundawa-dark-surface min-h-dvh bg-sundawa-navy flex flex-col justify-center items-center p-4 sm:p-6 selection:bg-sundawa-gold selection:text-sundawa-navy">
+      <div className="w-full max-w-md">
         <div className="text-center mb-8 space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 mb-2">
-            <Layers className="w-6 h-6" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sundawa-navy-light border border-sundawa-gold/40 text-sundawa-gold shadow-sm mb-2">
+            <Landmark className="w-6 h-6" aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">SUNDAWA Enterprise</h1>
-          <p className="text-sm text-slate-400">
-            Standar Template Fullstack Next.js dengan RBAC Dinamis
+          <h1 className="text-2xl font-bold text-white tracking-tight">SIKO KSP Sundawa</h1>
+          <p className="text-sm text-slate-300">
+            Sistem Administrasi Simpan Pinjam dan Akuntansi Koperasi
           </p>
         </div>
 
-        {/* Card Form */}
-        <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-100">
-          <div className="mb-6 pb-4 border-b border-slate-100">
-            <h2 className="text-lg font-bold text-slate-900 tracking-tight">Masuk ke Akun</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Masukkan kredensial Anda untuk mengakses dashboard sistem.
-            </p>
+        <div className="bg-white rounded-xl shadow-xl border border-sundawa-border overflow-hidden text-sundawa-text">
+          <div className="h-1 w-full bg-sundawa-gold" aria-hidden="true" />
+          <div className="p-6 sm:p-8">
+            <div className="mb-6 pb-4 border-b border-sundawa-border">
+              <h2 className="text-lg font-bold text-sundawa-text tracking-tight">
+                Selamat Datang Kembali!
+              </h2>
+              <p className="text-xs text-sundawa-muted mt-1">
+                Masukkan nomor keanggotaan (NIP) atau email untuk masuk ke Portal Anggota PWA maupun
+                Backoffice Pengurus.
+              </p>
+            </div>
+
+            <LoginForm showDemoAccounts={showDemoAccounts} neonAuthEnabled={neonAuthEnabled} />
           </div>
-
-          <LoginForm />
         </div>
 
-        {/* Security Footer Notice */}
-        <div className="mt-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-500" />
-          <span>Sesi aman terenkripsi HS256 & password hash bcrypt (SEC-05)</span>
-        </div>
+        <footer className="mt-6 text-center text-xs text-slate-300 flex items-center justify-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-sundawa-gold shrink-0" aria-hidden="true" />
+          <span>Otentikasi Neon Auth (EdDSA JWKS) &amp; proteksi RBAC Closed-Loop KSP</span>
+        </footer>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,9 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { loginSchema } from "./dto";
-import { login, logout } from "./service";
-import { getSession } from "@/lib/auth/session";
+import { loginSchema, unifiedLoginSchema } from "./dto";
+import { activateMemberWithNeonAuth, login, logout } from "./service";
+import { getDefaultHomeRoute, getSession } from "@/lib/auth/session";
 
 export interface ActionResult {
   success: boolean;
@@ -15,12 +15,13 @@ export async function loginAction(
   _prevState: ActionResult | null,
   formData: FormData
 ): Promise<ActionResult> {
+  const rawIdentifier = (formData.get("identifier") ?? formData.get("email") ?? "").toString();
   const rawData = {
-    email: formData.get("email"),
-    password: formData.get("password"),
+    identifier: rawIdentifier,
+    password: (formData.get("password") ?? "").toString(),
   };
 
-  const validation = loginSchema.safeParse(rawData);
+  const validation = unifiedLoginSchema.safeParse(rawData);
   if (!validation.success) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of validation.error.issues) {
@@ -29,12 +30,15 @@ export async function loginAction(
     }
     return {
       success: false,
-      error: "Mohon periksa data input Anda",
+      error: "Mohon periksa nomor keanggotaan/email dan kata sandi Anda",
       fieldErrors,
     };
   }
 
-  const result = await login(validation.data);
+  const result = await login({
+    identifier: validation.data.identifier,
+    password: validation.data.password,
+  });
   if (!result.success) {
     return {
       success: false,
@@ -42,7 +46,32 @@ export async function loginAction(
     };
   }
 
-  redirect("/dashboard");
+  redirect(getDefaultHomeRoute(result.user?.roleCode));
+}
+
+export async function activateNeonMemberAction(formData: FormData): Promise<ActionResult> {
+  const rawData = {
+    email: formData.get("email")?.toString() ?? "",
+    password: formData.get("password")?.toString() ?? "",
+  };
+
+  const validation = loginSchema.safeParse(rawData);
+  if (!validation.success) {
+    return {
+      success: false,
+      error: validation.error.issues[0]?.message ?? "Email atau kata sandi belum memenuhi syarat",
+    };
+  }
+
+  const result = await activateMemberWithNeonAuth(validation.data);
+  if (!result.success) {
+    return {
+      success: false,
+      error: result.error ?? "Gagal mengaktifkan akun anggota",
+    };
+  }
+
+  redirect(getDefaultHomeRoute(result.user?.roleCode));
 }
 
 export async function logoutAction(): Promise<void> {

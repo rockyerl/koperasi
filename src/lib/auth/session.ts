@@ -1,5 +1,9 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { requestCache } from "@/lib/cache";
+import { resolveAuthSecret } from "./secret";
+
+export { resolveAuthSecret };
 
 const SESSION_COOKIE_NAME = "sundawa_session";
 const SESSION_DURATION_SECONDS = 60 * 60 * 24; // 24 hours
@@ -12,11 +16,24 @@ export interface SessionPayload {
   roleCode: string;
   roleName: string;
   permissions: string[];
+  memberId?: string;
+  memberNip?: string;
 }
 
+export function getDefaultHomeRoute(roleCode?: string): string {
+  return roleCode === "MEMBER" ? "/anggota" : "/dashboard";
+}
+
+let cachedSecretSource: string | null = null;
+let cachedSecretBytes: Uint8Array | null = null;
+
 function getAuthSecretKey(): Uint8Array {
-  const secret = process.env.AUTH_SECRET || "sundawa-dev-secret-super-secure-key-32-chars-long!";
-  return new TextEncoder().encode(secret);
+  const secret = resolveAuthSecret();
+  if (secret !== cachedSecretSource || !cachedSecretBytes) {
+    cachedSecretSource = secret;
+    cachedSecretBytes = new TextEncoder().encode(secret);
+  }
+  return cachedSecretBytes;
 }
 
 /**
@@ -71,11 +88,11 @@ export async function clearSessionCookie(): Promise<void> {
 }
 
 /**
- * Read current session from cookies
+ * Read current session from cookies (deduplicated per HTTP request via React.cache)
  */
-export async function getSession(): Promise<SessionPayload | null> {
+export const getSession = requestCache(async (): Promise<SessionPayload | null> => {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
   return verifySession(token);
-}
+});

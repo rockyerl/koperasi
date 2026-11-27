@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-VAS-20261127-01",
+  "skill": "visual-antislop",
+  "generated_at": "2026-11-27T05:50:00.000Z",
+  "scope": {
+    "project": "PROJ-SUNDAWA-NEXT-TEMPLATE-001",
+    "target": "SIKO KSP Single-Branch Admin Shell, Login, Dashboard, Savings, Loans, Approvals, Accounting, Master Data & RBAC",
+    "commit": "a356dcb4f46b3840b4bc7ede86dba0a91398b057",
+    "environment": "local-development",
+    "authorized": true,
+    "exclusions": [
+      "Real-user field Core Web Vitals (CrUX)",
+      "Physical assistive screen-reader lab sessions"
+    ]
+  },
+  "method": "mixed",
+  "standards_used": ["ISO-9241-210", "ISO-25010", "WCAG-2.2", "ISO-40500"],
+  "evidence": [
+    {
+      "id": "E-VAS-DESIGN-01",
+      "kind": "document",
+      "uri": "workspace://docs/DESIGN.md",
+      "summary": "Documented Sundawa corporate design direction, 3-layer token hierarchy, verified WCAG 2.2 AA/AAA contrast ratios (7.21:1 primary CTA, 10.13:1 gold-on-navy, 14.07:1 body text), and liveliness dials.",
+      "captured_at": "2026-11-27T05:50:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-VAS-TOKENS-01",
+      "kind": "source",
+      "uri": "workspace://src/app/globals.css",
+      "summary": "Tailwind v4 @theme Sundawa palette (#0e1e30 Navy, #0056aa Brand Blue, #dbc977 Gold, #f3f6fa Workspace), explicit pointer/disabled cursor base rules, :focus-visible rings, tabular-nums, and prefers-reduced-motion media query.",
+      "captured_at": "2026-11-27T05:50:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-VAS-DASH-01",
+      "kind": "source",
+      "uri": "workspace://src/features/dashboard/components/dashboard-overview.tsx",
+      "summary": "Reordered hierarchy prioritizing daily KSP approval queues above metrics, removed invented month-over-month percentage deltas, and styled SVG/bar charts in Sundawa Brand Blue and Gold.",
+      "captured_at": "2026-11-27T05:50:00.000Z",
+      "access": "internal"
+    },
+    {
+      "id": "E-VAS-SCAN-01",
+      "kind": "test-run",
+      "uri": "workspace://tests/unit/sundawa-design-antislop.test.ts",
+      "summary": "Automated Vitest regression suite verifying Sundawa tokens, WCAG 2.2 luminance contrast thresholds, and zero occurrences of indigo-*, purple-*, violet-*, Sparkles, or em-dashes across src/.",
+      "captured_at": "2026-11-27T05:50:00.000Z",
+      "access": "internal"
+    }
+  ],
+  "findings": [
+    {
+      "id": "VAS-001-BRAND",
+      "title": "Replaced generic indigo/purple palette, decorative glow orbs, and invented KPI deltas with Sundawa corporate design system",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "resolved",
+      "description": "Removed generic indigo/purple classes, blurred login background glow orbs, Sparkles icons, em-dashes, and hardcoded synthetic month-over-month KPI deltas across all 38 routes and feature views, replacing them with official Sundawa tokens, Montserrat typography, and real database-computed ratios.",
+      "location": "src/app/globals.css, src/app/login/page.tsx, src/features/dashboard/components/dashboard-overview.tsx, src/features/*/components/*.tsx",
+      "standard_refs": ["ISO-9241-210", "WCAG-2.2"],
+      "evidence_ids": ["E-VAS-DESIGN-01", "E-VAS-TOKENS-01", "E-VAS-DASH-01", "E-VAS-SCAN-01"],
+      "recommendation": "Enforce Sundawa semantic tokens (sundawa-*, brand-*) in future pull requests and prohibit raw indigo/purple utility classes."
+    }
+  ],
+  "limitations": [
+    "Contrast ratios were verified mathematically via WCAG relative luminance unit tests and source scans; rendered multi-browser visual regression screenshots and assistive hardware walkthroughs remain not-tested locally."
+  ],
+  "gate_results": [
+    {
+      "gate_id": "UX-A11Y",
+      "status": "pass",
+      "rationale": "Sundawa brand palette pairs meet WCAG 2.2 AA/AAA contrast thresholds, interactive controls expose pointer cursors and visible focus-visible outlines, tabular numerals align financial figures, and reduced-motion preferences are honored.",
+      "evidence_ids": ["E-VAS-DESIGN-01", "E-VAS-TOKENS-01", "E-VAS-DASH-01", "E-VAS-SCAN-01"]
+    },
+    {
+      "gate_id": "EVIDENCE",
+      "status": "pass",
+      "rationale": "Every visual and anti-slop claim traces to workspace source files, design documentation, and reproducible Vitest test runs.",
+      "evidence_ids": ["E-VAS-DESIGN-01", "E-VAS-TOKENS-01", "E-VAS-SCAN-01"]
+    }
+  ],
+  "release_recommendation": "pass",
+  "reviewed_by": "Sundawa Visual Anti-Slop Auditor"
+}

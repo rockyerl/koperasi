@@ -1,23 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+@theme {
+  /* Official Sundawa Brand Palette (Primitive -> Semantic Tailwind v4 Tokens) */
+  --color-sundawa-navy: #0e1e30;
+  --color-sundawa-navy-light: #1d3451;
+  --color-sundawa-gold: #dbc977;
+  --color-sundawa-bronze: #8a561e;
+  --color-sundawa-bg: #f3f6fa;
+  --color-sundawa-surface: #ffffff;
+  --color-sundawa-text: #17263b;
+  --color-sundawa-muted: #4a5d75;
+  --color-sundawa-border: #dfe6ef;
+
+  /* Sundawa Brand Blue Scale (replaces generic AI indigo/purple) */
+  --color-brand-50: #ebf3fb;
+  --color-brand-100: #d6e7f8;
+  --color-brand-200: #b3d2f2;
+  --color-brand-500: #2d7dd2;
+  --color-brand-600: #0056aa;
+  --color-brand-700: #004488;
+  --color-brand-800: #00356b;
+  --color-brand-900: #0e1e30;
+
+  --font-sans: var(--font-montserrat), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
+:root {
+  --background: #f3f6fa;
+  --foreground: #17263b;
+  --header-height: 4rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* R-39: Explicit pointer affordance on all enabled interactive controls */
+  a[href],
+  button:not(:disabled),
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* WCAG 2.2 AA high-contrast keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid #0056aa;
+    outline-offset: 2px;
+  }
+
+  /* Tabular numerals for KSP financial tables & KPI cards */
+  table td,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sundawa-dark-surface :focus-visible {
+  outline: 2px solid #dbc977;
+  outline-offset: 2px;
+}
+
+/* R-39: Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean executive print layout for KSP Financial Statements */
+@media print {
+  aside,
+  header,
+  .print-hidden {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
 }
