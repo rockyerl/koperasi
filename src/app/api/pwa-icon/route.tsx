@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 import { type NextRequest } from "next/server";
 
-export const runtime = "edge";
-
 export function GET(request: NextRequest) {
   const rawSize = Number(request.nextUrl.searchParams.get("size") ?? "192");
   const size = rawSize === 512 ? 512 : 192;

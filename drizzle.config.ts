@@ -1,9 +1,11 @@
 import { defineConfig } from "drizzle-kit";
 import * as dotenv from "dotenv";
+import { cleanEnv, normalizeDatabaseUrl } from "./src/lib/env";
 
 dotenv.config();
 
-const dbUrl = process.env.DATABASE_URL || "file:local.db";
+const dbUrl = normalizeDatabaseUrl(process.env.DATABASE_URL);
+const dbAuthToken = cleanEnv(process.env.DATABASE_AUTH_TOKEN) || undefined;
 const isTurso = dbUrl.startsWith("libsql://") || dbUrl.startsWith("https://");
 
 export default defineConfig(
@@ -14,7 +16,7 @@ export default defineConfig(
         dialect: "turso",
         dbCredentials: {
           url: dbUrl,
-          authToken: process.env.DATABASE_AUTH_TOKEN,
+          authToken: dbAuthToken,
         },
       }
     : {

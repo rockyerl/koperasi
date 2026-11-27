@@ -1,9 +1,9 @@
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from "jose";
+import { cleanEnv } from "@/lib/env";
 
 export function isNeonAuthConfigured(): boolean {
-  return Boolean(
-    process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_BASE_URL.trim().length > 0
-  );
+  const baseUrl = cleanEnv(process.env.NEON_AUTH_BASE_URL);
+  return baseUrl.startsWith("https://") || baseUrl.startsWith("http://");
 }
 
 export interface VerifiedNeonJwtIdentity {
@@ -17,19 +17,23 @@ let cachedJwksUrl: string | null = null;
 let cachedJwksResolver: ReturnType<typeof createRemoteJWKSet> | null = null;
 
 function getNeonJwksResolver(): ReturnType<typeof createRemoteJWKSet> | null {
+  const rawBase = cleanEnv(process.env.NEON_AUTH_BASE_URL);
   const jwksUrl =
-    process.env.NEON_AUTH_JWKS_URL?.trim() ||
-    (process.env.NEON_AUTH_BASE_URL
-      ? `${process.env.NEON_AUTH_BASE_URL.replace(/\/$/, "")}/.well-known/jwks.json`
-      : "");
+    cleanEnv(process.env.NEON_AUTH_JWKS_URL) ||
+    (rawBase ? `${rawBase.replace(/\/$/, "")}/.well-known/jwks.json` : "");
 
   if (!jwksUrl) return null;
 
-  if (jwksUrl !== cachedJwksUrl || !cachedJwksResolver) {
-    cachedJwksUrl = jwksUrl;
-    cachedJwksResolver = createRemoteJWKSet(new URL(jwksUrl));
+  try {
+    if (jwksUrl !== cachedJwksUrl || !cachedJwksResolver) {
+      const parsed = new URL(jwksUrl);
+      cachedJwksUrl = jwksUrl;
+      cachedJwksResolver = createRemoteJWKSet(parsed);
+    }
+    return cachedJwksResolver;
+  } catch {
+    return null;
   }
-  return cachedJwksResolver;
 }
 
 /**

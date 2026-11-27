@@ -1,10 +1,10 @@
 import { createNeonAuth } from "@neon/auth/next/server";
+import { cleanEnv } from "@/lib/env";
 import { resolveAuthSecret } from "./secret";
 
 export function isNeonAuthConfigured(): boolean {
-  return Boolean(
-    process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_BASE_URL.trim().length > 0
-  );
+  const baseUrl = cleanEnv(process.env.NEON_AUTH_BASE_URL);
+  return baseUrl.startsWith("https://") || baseUrl.startsWith("http://");
 }
 
 const globalForNeonAuth = globalThis as unknown as {
@@ -12,11 +12,13 @@ const globalForNeonAuth = globalThis as unknown as {
 };
 
 export function getNeonAuthServer() {
-  const baseUrl = process.env.NEON_AUTH_BASE_URL?.trim();
-  if (!baseUrl) return null;
+  const baseUrl = cleanEnv(process.env.NEON_AUTH_BASE_URL);
+  if (!baseUrl || (!baseUrl.startsWith("https://") && !baseUrl.startsWith("http://"))) {
+    return null;
+  }
 
   if (!globalForNeonAuth.neonAuthInstance) {
-    const cookieSecret = process.env.NEON_AUTH_COOKIE_SECRET?.trim() || resolveAuthSecret();
+    const cookieSecret = cleanEnv(process.env.NEON_AUTH_COOKIE_SECRET) || resolveAuthSecret();
 
     globalForNeonAuth.neonAuthInstance = createNeonAuth({
       baseUrl,

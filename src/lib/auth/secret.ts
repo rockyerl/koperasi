@@ -1,3 +1,5 @@
+import { cleanEnv } from "@/lib/env";
+
 const DEV_FALLBACK_SECRET = "sundawa-dev-secret-super-secure-key-32-chars-long!";
 
 /**
@@ -6,7 +8,7 @@ const DEV_FALLBACK_SECRET = "sundawa-dev-secret-super-secure-key-32-chars-long!"
  * while preserving deterministic local dev/test execution and build-phase compilation.
  */
 export function resolveAuthSecret(env: Record<string, string | undefined> = process.env): string {
-  const configured = env.AUTH_SECRET?.trim();
+  const configured = cleanEnv(env.AUTH_SECRET);
   const isProdRuntime =
     env.NODE_ENV === "production" && env.NEXT_PHASE !== "phase-production-build";
 

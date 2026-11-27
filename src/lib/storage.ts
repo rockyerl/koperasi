@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { cleanEnv } from "./env";
 import { isSafeDocumentExtension, isStoredObjectKey } from "./utils";
 
 const DEFAULT_MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB (matches Mobile PWA spec)
@@ -10,19 +11,24 @@ const globalForS3 = globalThis as unknown as {
 };
 
 export function isObjectStorageConfigured(): boolean {
-  return Boolean(
-    process.env.AWS_ENDPOINT_URL_S3 &&
-    process.env.AWS_ACCESS_KEY_ID &&
-    process.env.AWS_SECRET_ACCESS_KEY
-  );
+  const endpoint = cleanEnv(process.env.AWS_ENDPOINT_URL_S3);
+  const accessKeyId = cleanEnv(process.env.AWS_ACCESS_KEY_ID);
+  const secretAccessKey = cleanEnv(process.env.AWS_SECRET_ACCESS_KEY);
+  return Boolean(endpoint && accessKeyId && secretAccessKey);
 }
 
 function getS3Client(): S3Client {
   if (!globalForS3.sikoS3Client) {
-    // Neon Object Storage uses path-style addressing & AWS standard env chain
+    const endpoint = cleanEnv(process.env.AWS_ENDPOINT_URL_S3);
+    const accessKeyId = cleanEnv(process.env.AWS_ACCESS_KEY_ID);
+    const secretAccessKey = cleanEnv(process.env.AWS_SECRET_ACCESS_KEY);
+    const region = cleanEnv(process.env.AWS_REGION) || "ap-southeast-1";
+
     globalForS3.sikoS3Client = new S3Client({
       forcePathStyle: true,
-      region: process.env.AWS_REGION || "ap-southeast-1",
+      region,
+      ...(endpoint ? { endpoint } : {}),
+      ...(accessKeyId && secretAccessKey ? { credentials: { accessKeyId, secretAccessKey } } : {}),
     });
   }
   return globalForS3.sikoS3Client;
@@ -78,7 +84,7 @@ export async function uploadKspObject(params: {
   const key = `siko/${params.folder}/${safeOwner}${periodMonth}/${randomUUID().slice(0, 8)}-${cleanName}`;
   const contentType = params.file.type || "application/octet-stream";
   const bytes = new Uint8Array(await params.file.arrayBuffer());
-  const bucket = process.env.S3_BUCKET_NAME || "assets";
+  const bucket = cleanEnv(process.env.S3_BUCKET_NAME) || "assets";
 
   await getS3Client().send(
     new PutObjectCommand({
@@ -112,7 +118,7 @@ export async function getKspObjectPresignedUrl(
     throw new Error("Neon Object Storage belum terkonfigurasi.");
   }
 
-  const bucket = process.env.S3_BUCKET_NAME || "assets";
+  const bucket = cleanEnv(process.env.S3_BUCKET_NAME) || "assets";
   const boundedExpiry = Math.max(60, Math.min(3600, Math.round(expiresInSeconds)));
   return getSignedUrl(
     getS3Client(),
