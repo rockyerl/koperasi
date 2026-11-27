@@ -14,57 +14,55 @@ export function GET(request: NextRequest) {
   const subtitleSize = Math.round(size * 0.085);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#0e1e30",
+        borderRadius,
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
+          width: badgeSize,
+          height: badgeSize,
+          borderRadius: Math.round(badgeSize * 0.24),
+          border: `${Math.max(3, Math.round(size * 0.018))}px solid #dbc977`,
+          backgroundColor: "#1d3451",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0e1e30",
-          borderRadius,
+          color: "#dbc977",
         }}
       >
-        <div
+        <span
           style={{
-            width: badgeSize,
-            height: badgeSize,
-            borderRadius: Math.round(badgeSize * 0.24),
-            border: `${Math.max(3, Math.round(size * 0.018))}px solid #dbc977`,
-            backgroundColor: "#1d3451",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#dbc977",
+            fontSize,
+            fontWeight: 800,
+            letterSpacing: "-0.03em",
+            lineHeight: 1,
           }}
         >
-          <span
-            style={{
-              fontSize,
-              fontWeight: 800,
-              letterSpacing: "-0.03em",
-              lineHeight: 1,
-            }}
-          >
-            SIKO
-          </span>
-          <span
-            style={{
-              marginTop: Math.round(size * 0.03),
-              fontSize: subtitleSize,
-              fontWeight: 600,
-              color: "#ffffff",
-              letterSpacing: "0.14em",
-            }}
-          >
-            SUNDAWA
-          </span>
-        </div>
+          SIKO
+        </span>
+        <span
+          style={{
+            marginTop: Math.round(size * 0.03),
+            fontSize: subtitleSize,
+            fontWeight: 600,
+            color: "#ffffff",
+            letterSpacing: "0.14em",
+          }}
+        >
+          SUNDAWA
+        </span>
       </div>
-    ),
+    </div>,
     {
       width: size,
       height: size,

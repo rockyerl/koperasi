@@ -10,30 +10,43 @@
 /.next/
 /out/
 /build
+next-env.d.ts
 
 # Misc & OS
 .DS_Store
 Thumbs.db
 *.pem
+*.key
 *.tsbuildinfo
 
-# Debug logs
+# Debug & tool logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Environment files
-.env*.local
+# Environment files (secrets: Turso token, Neon Auth, Object Storage keys, AUTH_SECRET)
 .env
+.env.*
 !.env.example
 
-# Local SQLite databases
+# Local databases (never commit real member data)
 *.db
 *.db-journal
 *.db-wal
 *.db-shm
+*.sqlite
+*.sqlite3
 local.db*
+
+# Drizzle Studio / scratch
+.drizzle/
+scratch/
+
+# Editor
+.idea/
+*.swp
 
 # Vercel
 .vercel

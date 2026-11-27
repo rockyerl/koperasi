@@ -43,3 +43,16 @@ Dokumen ini mendokumentasikan implementasi kontrol keamanan pada repositori temp
   - `USER_CREATE`, `USER_UPDATE`, `USER_DELETE`
   - `ROLE_CREATE`, `ROLE_UPDATE`, `ROLE_DELETE`
 - **Masking & Sanitasi (SEC-22):** Password plaintext, token sesi, dan data kredensial tidak pernah disertakan dalam payload log audit.
+
+---
+
+## 5. Pembaruan Kontrol SIKO
+
+- **Isolasi data anggota.** Server Action portal anggota memakai `requireMemberSession()` dan `session.memberId`. Tidak ada `memberId` yang diterima dari form.
+- **Dokumen privat.** Bucket S3 privat, akses lewat `/api/storage/presign` (URL presigned 15 menit, audit `DOCUMENT_PRESIGNED_VIEW`). Role `MEMBER` hanya boleh membuka kunci objek miliknya (kunci memuat `memberId`).
+- **PIN transaksi 6 digit.** Hash bcrypt di `members.pin_hash`, wajib untuk penarikan, pengajuan pinjaman, dan pelunasan dipercepat.
+- **Unggahan.** Ekstensi dibatasi (`.jpg`, `.jpeg`, `.png`, `.pdf`), maksimal 10 MB, nama berkas disanitasi, anti path traversal.
+- **Pengendalian keuangan.** Maker-checker pada approval, batas DSR 40%, BMPP dan rasio kas, plafon bunga 24%.
+- **Rahasia.** Token Turso, kunci Neon, dan `AUTH_SECRET` hanya di environment variable. `.gitignore` mengecualikan `.env*` kecuali `.env.example`. Rotasi segera jika pernah terpapar.
+- **PWA.** Service worker hanya meng-cache aset statis dan manifest, bukan halaman atau respons API terautentikasi.
+- **Audit.** Aksi portal anggota tercatat (`MEMBER_PWA_*`), tanpa menyimpan PIN, kata sandi, atau nomor rekening lengkap.

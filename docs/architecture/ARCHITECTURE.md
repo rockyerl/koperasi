@@ -145,3 +145,17 @@ erDiagram
 4. **Layer 4: UI Dynamic Rendering**
    - Sidebar hanya menampilkan menu yang hak aksesnya dimiliki oleh role pengguna.
    - Tombol "Tambah", "Ubah", dan "Hapus" pada tabel hanya dirender jika role memiliki izin aksi terkait.
+
+---
+
+## 5. Pembaruan SIKO: Dua Portal dan Layanan Cloud
+
+Template awal dikembangkan menjadi SIKO KSP. Perubahan arsitektur utama:
+
+- **Satu aplikasi, dua portal.** `/dashboard` untuk pengurus dan staf, `/anggota` untuk anggota (PWA). Middleware mengarahkan berdasarkan `roleCode`: `MEMBER` ke `/anggota`, lainnya ke `/dashboard`, dan memblokir silang.
+- **Sesi.** `SessionPayload` memuat `memberId` dan `memberNip` untuk role anggota. Guard portal anggota: `requireMemberSession()` di `src/lib/auth/context.ts`.
+- **Slice baru** `src/features/member-portal/` (`dto.ts`, `service.ts`, `actions.ts`, `components/`) dengan data per anggota dibatasi `session.memberId`.
+- **Persistensi.** Turso (LibSQL) untuk data, Neon Auth untuk identitas (EdDSA JWKS, jembatan ke sesi `sundawa_session` di `/api/auth/bridge`), Neon Object Storage (S3, privat) untuk bukti dan dokumen via `src/lib/storage.ts`.
+- **Tabel tambahan:** `member_bank_accounts`, `member_documents`, dan kolom profil serta `pin_hash` pada `members`. Detail di [MEMBER_PWA.md](../MEMBER_PWA.md).
+- **Akuntansi.** Transaksi terkonfirmasi disinkronkan ke jurnal otomatis (`syncAllKspTransactionsToJournal`). Pengajuan anggota hanya membuat data `PENDING`, jurnal terbentuk setelah konfirmasi pengurus.
+- **Deployment.** Lihat [DEPLOYMENT.md](../DEPLOYMENT.md).

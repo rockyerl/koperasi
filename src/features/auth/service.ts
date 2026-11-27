@@ -6,7 +6,6 @@ import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { getNeonAuthServer } from "@/lib/auth/neon-server";
 import { setSessionCookie, clearSessionCookie, type SessionPayload } from "@/lib/auth/session";
 import { logAudit } from "@/lib/audit";
-import type { LoginInput } from "./dto";
 
 export interface LoginResult {
   success: boolean;

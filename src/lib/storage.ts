@@ -45,12 +45,7 @@ export interface UploadedObjectInfo {
  * Time Complexity: O(B) network transfer where B = file byte length (<= 5MB).
  */
 export async function uploadKspObject(params: {
-  folder:
-    | "loan-proofs"
-    | "withdrawal-proofs"
-    | "loan-docs"
-    | "savings-proofs"
-    | "member-docs";
+  folder: "loan-proofs" | "withdrawal-proofs" | "loan-docs" | "savings-proofs" | "member-docs";
   file: File;
   allowedExtensions: string[];
   maxBytes?: number;

@@ -65,3 +65,29 @@ Jika Anda menambahkan tabel atau kolom baru di `src/db/schema.ts`:
     sqlite3 local.db ".backup 'backup_$(date +%Y%m%d_%H%M%S).db'"
     ```
   - Untuk lingkungan produksi yang menggunakan Turso / PostgreSQL, ikuti prosedur automated point-in-time recovery (PITR) sesuai cloud provider.
+
+---
+
+## 5. Pembaruan Operasional SIKO
+
+**Akun demo terbaru** (hanya development, ganti sebelum production):
+
+| Peran       | Login                   | Kata sandi     | Catatan                                     |
+| ----------- | ----------------------- | -------------- | ------------------------------------------- |
+| Anggota     | NIP `0020110704`        | `Password123!` | PIN transaksi `123456`, masuk ke `/anggota` |
+| Super Admin | `superadmin@sundawa.id` | `Password123!` | `/dashboard`                                |
+| Pengurus    | `admin@sundawa.id`      | `Password123!` | `/dashboard`                                |
+| Staf        | `staff@sundawa.id`      | `Password123!` | `/dashboard`                                |
+
+**Skema dan seed.** Setelah mengubah `src/db/schema.ts`, jalankan `pnpm db:push`. Perubahan yang menghapus tabel atau kolom memerlukan konfirmasi Tech Lead. `pnpm db:seed` mereset data demo, jangan dijalankan pada database berisi data anggota sungguhan.
+
+**Database cloud.** Isi `DATABASE_URL` dan `DATABASE_AUTH_TOKEN` (Turso). Backup dan pemulihan mengikuti fitur point-in-time recovery Turso.
+
+**Deploy ke Vercel.** Ikuti [DEPLOYMENT.md](../DEPLOYMENT.md): daftar environment variable, langkah, dan checklist production.
+
+**Troubleshooting.**
+
+- Login anggota ditolak "belum diaktivasi": gunakan tab Aktivasi Undangan di `/login`.
+- Unggah berkas hanya mencatat nama: konfigurasi Object Storage belum diisi.
+- PIN belum diatur: anggota mengaturnya di Akun, Pengaturan PIN.
+- Error `Attempted to call ... from the server`: fungsi helper dipanggil dari server tetapi berada di berkas `"use client"`. Pindahkan ke modul netral, contoh `src/features/member-portal/format.ts`.
